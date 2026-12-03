@@ -1,36 +1,3 @@
 {
-  "rewrites": [
-    {
-      "source": "/agenti",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/jak-to-funguje",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/o-nas",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/faq",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/blog",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/kontakt",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/ochrana-soukromi",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/blog/:slug",
-      "destination": "/index.html"
-    }
-  ]
+  "cleanUrls": true
 }

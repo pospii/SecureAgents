@@ -1,0 +1,76 @@
+// Spouští se po `vite build`. Pro každou stránku a každý článek vytvoří
+// vlastní HTML s hotovou hlavičkou (title, description, canonical, Open Graph,
+// JSON-LD) a se statickým obsahem pro roboty, kteří nespouštějí JavaScript.
+// Aplikace ten obsah po načtení nahradí. Na Vercelu je zapnuté cleanUrls,
+// takže /agenti obslouží soubor agenti.html a /blog/x soubor blog/x.html.
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { allPaths, faqs, metaFor, organization, PAGES, postIsoDate } from '../src/seo.js'
+import { postPath, posts } from '../src/posts.js'
+
+const dist = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist')
+const template = readFileSync(join(dist, 'index.html'), 'utf8')
+
+const esc = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+const ld = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`
+// Markdownové odkazy [text](url) z článků převede na <a>, zbytek escapuje.
+const inline = (text) => esc(text).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, href) => `<a href="${href}">${label}</a>`)
+
+function head(meta) {
+  const routeLd = meta.jsonLd.length ? `\n    <script type="application/ld+json" id="route-ld">${JSON.stringify(meta.jsonLd.length === 1 ? meta.jsonLd[0] : meta.jsonLd).replace(/</g, '\\u003c')}</script>` : ''
+  return `<title>${esc(meta.title)}</title>
+    <meta name="description" content="${esc(meta.description)}" />
+    <link rel="canonical" href="${meta.url}" />
+    <meta property="og:type" content="${meta.type}" />
+    <meta property="og:title" content="${esc(meta.title)}" />
+    <meta property="og:description" content="${esc(meta.description)}" />
+    <meta property="og:url" content="${meta.url}" />
+    <meta name="twitter:title" content="${esc(meta.title)}" />
+    <meta name="twitter:description" content="${esc(meta.description)}" />${routeLd}`
+}
+
+const navLinks = [['/', 'Domů'], ['/agenti', 'Agenti'], ['/jak-to-funguje', 'Bezpečnost'], ['/o-nas', 'O nás'], ['/blog', 'Blog'], ['/faq', 'FAQ'], ['/kontakt', 'Kontakt']]
+
+function body(meta) {
+  const parts = [`<a class="logo" href="/">SecureAgents</a>`, `<h1>${esc(meta.h1)}</h1>`]
+  const post = posts.find((item) => postPath(item) === meta.path)
+  if (post) {
+    for (const block of post.body) {
+      if (block.startsWith('## ')) parts.push(`<h2>${inline(block.slice(3))}</h2>`)
+      else if (block.startsWith('> ')) parts.push(`<p>${inline(block.slice(2))}</p>`)
+      else parts.push(`<p>${inline(block)}</p>`)
+    }
+  } else {
+    parts.push(`<p>${esc(meta.lede)}</p>`)
+    if (meta.path === '/faq') for (const [q, a] of faqs) parts.push(`<h2>${esc(q)}</h2><p>${esc(a)}</p>`)
+    if (meta.path === '/blog') parts.push(`<ul>${posts.map((item) => `<li><a href="${postPath(item)}">${esc(item.title)}</a></li>`).join('')}</ul>`)
+  }
+  parts.push(`<nav>${navLinks.map(([href, label]) => `<a href="${href}">${label}</a>`).join(' ')}</nav>`)
+  return `<div id="root"><div class="prerender">${parts.join('')}</div></div>`
+}
+
+function render(path) {
+  const meta = metaFor(path)
+  const html = template
+    .replace(/<!--seo-->[\s\S]*?<!--\/seo-->/, head(meta))
+    .replace('<!--org-ld-->', ld(organization))
+    .replace('<div id="root"></div>', body(meta))
+  if (html.includes('<!--seo-->') || !html.includes('class="prerender"')) throw new Error(`Šablona index.html nemá očekávané značky (${path})`)
+  const file = path === '/' ? 'index.html' : `${path.slice(1)}.html`
+  mkdirSync(dirname(join(dist, file)), { recursive: true })
+  writeFileSync(join(dist, file), html)
+  return file
+}
+
+const files = allPaths().map(render)
+
+// Sitemap ze stejných dat, ať nikdy nezastará vůči článkům.
+const priority = { '/': '1.0', '/agenti': '0.9', '/jak-to-funguje': '0.8', '/kontakt': '0.7', '/faq': '0.6', '/o-nas': '0.6', '/blog': '0.6', '/ochrana-soukromi': '0.2' }
+const urls = [
+  ...Object.keys(PAGES).map((path) => `  <url>\n    <loc>${metaFor(path).url}</loc>\n    <priority>${priority[path] || '0.5'}</priority>\n  </url>`),
+  ...posts.map((post) => `  <url>\n    <loc>${metaFor(postPath(post)).url}</loc>${postIsoDate(post) ? `\n    <lastmod>${postIsoDate(post)}</lastmod>` : ''}\n    <priority>0.5</priority>\n  </url>`)
+]
+writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`)
+
+console.log(`prerender: ${files.length} stránek + sitemap.xml`)

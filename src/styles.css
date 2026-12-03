@@ -411,3 +411,9 @@ main>section.agent-group+section.agent-group:before,main>section.agent-group+sec
 .agents-start>div:first-child{max-width:620px}
 .agents-start .cta-row{margin-top:0;align-items:center}
 .agents-start .text-link{font-size:14px}
+/* statický obsah pro roboty bez JavaScriptu (scripts/prerender.mjs); aplikace ho po načtení nahradí */
+.prerender{max-width:1080px;margin:0 auto;padding:40px 24px 96px;color:#edeff2;font-size:16px}
+.prerender .logo{display:block;margin-bottom:72px;color:#edeff2}
+.prerender h1{color:#edeff2;margin-bottom:20px}.prerender h2{font-size:20px;margin:28px 0 8px;color:#edeff2}
+.prerender p,.prerender li{color:#97a1ad;max-width:680px;margin-bottom:12px}
+.prerender a{color:#e8a33d}.prerender nav{margin-top:40px;display:flex;flex-wrap:wrap;gap:16px;font-size:14px}

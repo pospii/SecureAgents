@@ -6,7 +6,7 @@ import { ArchitectureDiagram } from './ArchitectureDiagram'
 import { BlogPage, BlogPostPage } from './Blog'
 import { HeroDiagram } from './HeroDiagram'
 import { AsideCta, Button, ContactForm, CookieBanner, FloatingConsult, Footer, Header, Panel, ScrollToTop } from './components'
-import { findPost } from './posts'
+import { faqs, metaFor } from './seo'
 import { Link, usePath } from './router'
 
 const PAGES = { '/agenti': AgentsPage, '/jak-to-funguje': HowItWorks, '/ochrana-soukromi': PrivacyPage, '/o-nas': AboutPage, '/faq': FaqPage, '/blog': BlogPage, '/kontakt': ContactPage }
@@ -107,19 +107,6 @@ function AboutPage({ onOpenCookies }) { return <>
   <Footer onOpenCookies={onOpenCookies} />
 </> }
 
-const faqs = [
-  ['Kolik AI agent stojí?', 'Úvodní konzultace a audit jsou zdarma. Nasazení jednoho agenta začíná na 25 000 Kč podle rozsahu, provoz má měsíční paušál podle prostředí. Rozsah, cenu a termín dostanete písemně předem — víc v sekci Cena na hlavní stránce.'],
-  ['Musíme mít vlastní server?', 'Ne. Doporučujeme self-hosted řešení na vašem hardwaru, ale pokud ho nemáte, agent může běžet na privátní VPS u prověřeného EU poskytovatele, případně v hybridním modelu.'],
-  ['Jak dlouho nasazení trvá?', 'Samotné nasazení agenta typicky trvá 2–4 týdny od zahájení po předání do provozu, podle rozsahu integrace.'],
-  ['Kam chodí naše data?', 'Data, historie a logika agenta zůstávají na infrastruktuře, kterou pro vás navrhneme. K poskytovateli AI modelu putuje vždy jen konkrétní dotaz — trvalý přístup do vašich systémů nedostane.'],
-  ['Co když nemáme vlastní IT tým?', 'Nevadí. Agenta při implementaci nastavíme a propojíme za vás a v rámci paušálu se pak staráme o dohled, úpravy i podporu.'],
-  ['Jak se hlídají náklady na AI model?', 'Podle úlohy volíme odpovídající, ne automaticky nejdražší model, omezujeme, kolik textu se posílá do každého dotazu, a opakující se dotazy se neúčtují dvakrát. Každé nasazení navíc má měsíční strop útraty s upozorněním, a jednou měsíčně vidíte souhrn za uplynulé období.'],
-  ['Můžeme začít v menším rozsahu a pak rozšířit?', 'Ano, a doporučujeme to. Začínáme jedním agentem na jeden proces, třeba recepční nebo účetní. Další role přidáváme, až se první osvědčí.'],
-  ['Nabízíte bezpečnostní audit i bez nasazení agenta?', 'Ano. Úvodní audit před nasazením je zdarma. Pokud už agenta máte nastaveného od jiného dodavatele nebo interně, nabízíme samostatný placený bezpečnostní audit.'],
-  ['Jak rychle reaguje podpora?', 'V rámci paušálu máte běžnou odbornou podporu v pracovní době. Kritické stavy navíc nepřetržitě hlídá náš monitorovací systém a upozorní nás, jakmile něco vybočí z normálu.'],
-  ['Jaké nástroje a frameworky používáte?', 'Ve firmách primárně stavíme na n8n — zvládne monitoring, automatizaci procesů i chat s asistentem v jedné platformě. Pro výpočty a statistickou detekci píšeme vlastní skripty, pro složitější úlohy, kde spolupracuje víc agentů, sáhneme po OpenClaw — víc na stránce Bezpečnost.'],
-  ['Řešíte i soulad s legislativou, jako je AI Act?', 'Ano. Nasazení navrhujeme tak, aby odpovídalo požadavkům na lidský dohled, logování a informovanost zaměstnanců podle AI Actu — bez ohledu na to, že termín pro vysoce rizikové systémy byl mezitím odložen na prosinec 2027. Víc o tom, co AI Act reálně znamená pro menší firmy, píšeme na blogu.']
-]
 function FaqItem({ q, a }) { const [open, setOpen] = useState(false); return <div className={`faq-item${open ? ' is-open' : ''}`}><button className="faq-q" onClick={() => setOpen((value) => !value)} aria-expanded={open}>{q}<span className="faq-icon" aria-hidden="true">+</span></button><div className="collapse"><div><p className="faq-a">{a}</p></div></div></div> }
 function FaqPage({ onOpenCookies }) { return <>
   <section className="hero compact no-border"><div className="wrap"><div className="eyebrow">Časté dotazy</div><h1>Otázky, které <em>slýcháme nejčastěji</em></h1><p className="lede">Pokud tu nenajdete odpověď na svou otázku, napište nám — rádi ji probereme na nezávazné konzultaci.</p></div></section>
@@ -145,7 +132,10 @@ function useRevealAnimations(path) {
   }, [path])
 }
 
-function usePageMetadata(path) { useEffect(() => { const pages = { '/': { title: 'SecureAgents — Firemní AI agenti na každodenní rutinu', description: 'Recepční, účetní nebo dozor vedení: AI agenti s jasnou rolí a přístupem jen ke svým datům. Běží u vás ve firmě. Audit zdarma.' }, '/agenti': { title: 'Agenti — SecureAgents', description: 'Přehled AI agentů pro firmy: recepční, účetní, obchod, personalistika, provoz i vedení. U každého víte, co smí.' }, '/jak-to-funguje': { title: 'Bezpečnost a data — SecureAgents', description: 'Kde běží vaše data, co AI agent smí a co ne, jak hlídáme jeho provoz a náklady.' }, '/o-nas': { title: 'O nás — SecureAgents', description: 'Proč je pro nás bezpečnost na prvním místě a kdo za SecureAgents stojí.' }, '/faq': { title: 'Časté dotazy — SecureAgents', description: 'Odpovědi na nejčastější otázky k nasazení, cenám, datům a provozu AI agentů od SecureAgents.' }, '/blog': { title: 'Blog — SecureAgents', description: 'Krátké články o tom, kde s AI agenty začít, jak je nasadit bezpečně a jak udržet náklady pod kontrolou.' }, '/kontakt': { title: 'Kontakt — SecureAgents', description: 'Popište, co by měl AI agent ve vaší firmě převzít, a domluvte si bezplatnou úvodní konzultaci.' }, '/ochrana-soukromi': { title: 'Ochrana soukromí a cookies — SecureAgents', description: 'Informace o zpracování osobních údajů, cookies a analytice na webu SecureAgents.' } }; const post = path.startsWith('/blog/') ? findPost(path) : null; const page = post ? { title: `${post.title} — SecureAgents`, description: post.body[0] } : pages[path] || pages['/']; const url = `https://secureagents.cz${path === '/' ? '/' : path}`; document.title = page.title; document.querySelector('meta[name="description"]')?.setAttribute('content', page.description); document.querySelector('link[rel="canonical"]')?.setAttribute('href', url); document.querySelector('meta[property="og:title"]')?.setAttribute('content', page.title); document.querySelector('meta[property="og:description"]')?.setAttribute('content', page.description); document.querySelector('meta[property="og:url"]')?.setAttribute('content', url); document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', page.title); document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', page.description) }, [path]) }
+// Hlavičku má každá stránka už ve statickém HTML (scripts/prerender.mjs); tady ji jen udržujeme při přechodu mezi stránkami.
+function setMeta(selector, attribute, value) { document.querySelector(selector)?.setAttribute(attribute, value) }
+function setJsonLd(id, data) { let tag = document.getElementById(id); if (!data.length) { tag?.remove(); return } if (!tag) { tag = document.createElement('script'); tag.type = 'application/ld+json'; tag.id = id; document.head.appendChild(tag) } tag.textContent = JSON.stringify(data.length === 1 ? data[0] : data) }
+function usePageMetadata(path) { useEffect(() => { const meta = metaFor(path); document.title = meta.title; setMeta('meta[name="description"]', 'content', meta.description); setMeta('link[rel="canonical"]', 'href', meta.url); setMeta('meta[property="og:type"]', 'content', meta.type); setMeta('meta[property="og:title"]', 'content', meta.title); setMeta('meta[property="og:description"]', 'content', meta.description); setMeta('meta[property="og:url"]', 'content', meta.url); setMeta('meta[name="twitter:title"]', 'content', meta.title); setMeta('meta[name="twitter:description"]', 'content', meta.description); setJsonLd('route-ld', meta.jsonLd) }, [path]) }
 
 // Lištu s cookies ukazujeme až po chvíli, aby nebyla první věcí, kterou návštěvník uvidí. Analytika se do souhlasu nespouští.
 const COOKIE_BANNER_DELAY = 4000
