@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/agenti",
+      "destination": "/index.html"
+    },
+    {
       "source": "/jak-to-funguje",
       "destination": "/index.html"
     },
