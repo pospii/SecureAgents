@@ -73,6 +73,7 @@ h2{font-size:clamp(24px,3.2vw,34px);font-weight:700;letter-spacing:-.01em}
 .num,.marker{color:var(--amber-text);font-size:13px}
 .step h4,.cost-row h4{font-size:16px;margin:8px 0}
 .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.why-grid.two{grid-template-columns:repeat(2,1fr)}
 .why-item{padding:26px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg)}
 .why-item h4{font-size:16px;margin-bottom:8px;color:var(--sage-text)}
 .stack-grid{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;margin-top:8px}
@@ -417,3 +418,9 @@ main>section.agent-group+section.agent-group:before,main>section.agent-group+sec
 .prerender h1{color:#edeff2;margin-bottom:20px}.prerender h2{font-size:20px;margin:28px 0 8px;color:#edeff2}
 .prerender p,.prerender li{color:#97a1ad;max-width:680px;margin-bottom:12px}
 .prerender a{color:#e8a33d}.prerender nav{margin-top:40px;display:flex;flex-wrap:wrap;gap:16px;font-size:14px}
+
+@media(max-width:900px){.why-grid.two{grid-template-columns:1fr}}
+.foot-meta a{color:inherit}
+.local-faq h3{font-size:17px;margin:26px 0 8px}
+.local-faq p{color:var(--muted)}
+.local-faq a,.local-links a{color:var(--amber-text);text-decoration:underline;text-underline-offset:3px}

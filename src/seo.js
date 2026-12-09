@@ -2,6 +2,7 @@
 // i skript scripts/prerender.mjs, který po buildu vygeneruje pro každou stránku
 // vlastní HTML s hotovou hlavičkou — kvůli LinkedInu, Facebooku a Seznamu,
 // které JavaScript nespouštějí a jinak by u každého odkazu viděly úvodní stránku.
+import { LOCATIONS } from './locations.js'
 import { postPath, posts } from './posts.js'
 
 export const SITE = {
@@ -55,7 +56,8 @@ export const PAGES = {
     title: 'Ochrana soukromí a cookies | SecureAgents',
     description: 'Jak na webu SecureAgents zpracováváme osobní údaje z kontaktního formuláře, jaké cookies používáme a jaká máte práva.',
     h1: 'Ochrana osobních údajů a cookies'
-  }
+  },
+  ...Object.fromEntries(Object.entries(LOCATIONS).map(([path, page]) => [path, { title: page.title, description: page.description, h1: page.h1.join('') }]))
 }
 
 export const faqs = [
@@ -129,6 +131,12 @@ export function metaFor(path) {
   const jsonLd = []
   if (key === '/faq') jsonLd.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })
   if (key === '/agenti') jsonLd.push({ '@context': 'https://schema.org', '@type': 'ItemList', name: 'AI agenti pro firmy', itemListElement: agentServices.map(([name, description], index) => ({ '@type': 'ListItem', position: index + 1, item: { '@type': 'Service', name, description, serviceType: 'AI agent', provider: { '@id': `${SITE.url}/#firma` }, areaServed: { '@type': 'Country', name: 'Česko' } } })) })
+  const local = LOCATIONS[key]
+  if (local) jsonLd.push(
+    { '@context': 'https://schema.org', '@type': 'Service', name: page.h1, serviceType: 'Návrh, nasazení a správa firemních AI agentů', description: page.description, url: urlFor(key), provider: { '@id': `${SITE.url}/#firma` }, areaServed: local.areaServed, offers: { '@type': 'Offer', price: '25000', priceCurrency: 'CZK', description: 'Nasazení jednoho agenta od 25 000 Kč, úvodní konzultace a audit zdarma' } },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: local.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'SecureAgents', item: urlFor('/') }, { '@type': 'ListItem', position: 2, name: page.h1, item: urlFor(key) }] }
+  )
   if (key === '/blog') jsonLd.push({ '@context': 'https://schema.org', '@type': 'Blog', name: 'Blog SecureAgents', url: urlFor('/blog'), inLanguage: 'cs', blogPost: posts.map((item) => ({ '@type': 'BlogPosting', headline: item.title, url: urlFor(postPath(item)), ...(postIsoDate(item) && { datePublished: postIsoDate(item) }) })) })
   return { path: key, url: urlFor(key), type: 'website', h1: page.h1, lede: page.description, title: page.title, description: page.description, jsonLd }
 }

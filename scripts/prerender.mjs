@@ -8,6 +8,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { allPaths, faqs, metaFor, organization, PAGES, postIsoDate } from '../src/seo.js'
 import { postPath, posts } from '../src/posts.js'
+import { LOCATIONS, steps } from '../src/locations.js'
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist')
 const template = readFileSync(join(dist, 'index.html'), 'utf8')
@@ -44,6 +45,16 @@ function body(meta) {
   } else {
     parts.push(`<p>${esc(meta.lede)}</p>`)
     if (meta.path === '/faq') for (const [q, a] of faqs) parts.push(`<h2>${esc(q)}</h2><p>${esc(a)}</p>`)
+    const local = LOCATIONS[meta.path]
+    if (local) {
+      parts.push(`<p>${esc(local.lede)}</p>`)
+      for (const [title, text] of local.why) parts.push(`<h3>${esc(title)}</h3><p>${esc(text)}</p>`)
+      parts.push(`<h2>S čím firmy v regionu obvykle začínají</h2><p>${esc(local.sectorsIntro)}</p>`)
+      for (const [title, text] of local.sectors) parts.push(`<h3>${esc(title)}</h3><p>${esc(text)}</p>`)
+      parts.push(`<h2>Od první schůzky po provoz</h2><ol>${steps.map(([, title, text]) => `<li><b>${esc(title)}</b> — ${esc(text)}</li>`).join('')}</ol>`)
+      for (const [q, a] of local.faqs) parts.push(`<h3>${esc(q)}</h3><p>${esc(a)}</p>`)
+      parts.push(`<h3>Kde působíme</h3><p>${esc(local.area)}</p><p><a href="${local.other[0]}">AI agenti v ${esc(local.other[1])}</a> · <a href="/kontakt">Domluvit audit zdarma</a></p>`)
+    }
     if (meta.path === '/blog') parts.push(`<ul>${posts.map((item) => `<li><a href="${postPath(item)}">${esc(item.title)}</a></li>`).join('')}</ul>`)
   }
   parts.push(`<nav>${navLinks.map(([href, label]) => `<a href="${href}">${label}</a>`).join(' ')}</nav>`)
@@ -66,7 +77,7 @@ function render(path) {
 const files = allPaths().map(render)
 
 // Sitemap ze stejných dat, ať nikdy nezastará vůči článkům.
-const priority = { '/': '1.0', '/agenti': '0.9', '/jak-to-funguje': '0.8', '/kontakt': '0.7', '/faq': '0.6', '/o-nas': '0.6', '/blog': '0.6', '/ochrana-soukromi': '0.2' }
+const priority = { '/': '1.0', '/agenti': '0.9', '/jak-to-funguje': '0.8', '/kontakt': '0.7', '/faq': '0.6', '/o-nas': '0.6', '/blog': '0.6', '/ochrana-soukromi': '0.2', '/ai-agenti-ostrava': '0.8', '/ai-agenti-brno': '0.8' }
 const urls = [
   ...Object.keys(PAGES).map((path) => `  <url>\n    <loc>${metaFor(path).url}</loc>\n    <priority>${priority[path] || '0.5'}</priority>\n  </url>`),
   ...posts.map((post) => `  <url>\n    <loc>${metaFor(postPath(post)).url}</loc>${postIsoDate(post) ? `\n    <lastmod>${postIsoDate(post)}</lastmod>` : ''}\n    <priority>0.5</priority>\n  </url>`)

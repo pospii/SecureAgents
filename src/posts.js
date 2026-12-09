@@ -8,6 +8,38 @@
 //   Dokud chybí, zobrazí se zástupná grafika s ikonou podle pole `icon`.
 export const posts = [
   {
+    slug: 'jak-zavest-ai-agenty-bezpecne',
+    title: 'Jak zavést AI agenty do firmy bezpečně: postup v osmi krocích',
+    date: 'Prosinec 2026',
+    icon: 'lock',
+    image: null,
+    body: [
+      'Bezpečné zavedení AI agenta nestojí na výběru nejchytřejšího modelu. Stojí na tom, k jakým datům agent smí, co smí udělat sám, kde běží a kdo ho hlídá. Popisujeme postup, kterým nasazení vedeme my, a otázky, které můžete položit kterémukoli dodavateli.',
+      '## 1. Začněte procesem, ne nástrojem',
+      'Nejdřív si vyberte jednu konkrétní práci, která se opakuje, má jasná pravidla a dá se zkontrolovat. Třeba třídění poptávek nebo příprava faktur k zaúčtování. „Zavést AI do firmy“ není zadání, se kterým se dá bezpečně pracovat. Jak vhodný proces poznat, popisujeme v článku [Kde s AI agentem začít](/blog/kde-s-ai-agentem-zacit).',
+      '## 2. Sepište, co agent smí vidět — a co ne',
+      'Ke každému agentovi patří seznam dat, ke kterým má přístup, a stejně důležitý seznam toho, co nevidí. Agent dostane vlastní přihlašovací údaje s minimálními oprávněními, ideálně jen pro čtení. Nikdy ne účet administrátora ani sdílený účet kolegy.',
+      '## 3. Jeden agent, jedna role',
+      'Univerzální agent, který vidí do účetnictví, personalistiky i obchodu najednou, je pohodlný, ale z pohledu bezpečnosti nejhorší možná volba. Když selže nebo ho někdo zmanipuluje podvrženým e-mailem, má k dispozici všechno. Proto stavíme oddělené role: recepční, účetní, obchodní asistent. Kde agent potřebuje údaj z jiného oddělení, musí o něj požádat a žádost se zaznamená. Jak takové role vypadají, ukazujeme na stránce [Agenti](/agenti).',
+      '## 4. Rozhodněte, kde agent poběží',
+      'Logika agenta, historie konverzací a napojení na vaše systémy mohou běžet na vašem serveru, na privátním serveru u poskytovatele v EU, nebo v kombinaci. Samotný jazykový model může být lokální, nebo se volá u poskytovatele s nulovou retencí dat. Rozhoduje citlivost dat, ne móda. Výhody a nevýhody rozebíráme v článku [Proč mít AI agenta na vlastním serveru](/blog/ai-agent-na-vlastnim-serveru).',
+      '## 5. Nevratné kroky vždy přes člověka',
+      'Odeslání e-mailu zákazníkovi, platba, smazání záznamu nebo změna v účetnictví: tohle agent připraví, ale neprovede sám. Schvaluje člověk. Stejně důležité je pravidlo, že agent nesmí tvrdit, že něco udělal, dokud mu to systém nepotvrdí. Jazykové modely umí přesvědčivě popsat akci, která neproběhla. Která oprávnění si zaslouží největší opatrnost, popisujeme v článku [Tři oprávnění, která bychom AI agentovi nedali bez rozmyslu](/blog/tri-opravneni-pro-ai-agenta).',
+      '## 6. Zaznamenávejte, co agent dělá',
+      'Každý dotaz do databáze, každá žádost o data z jiného oddělení a každý návrh ke schválení má mít záznam: kdo, kdy, co a s jakým výsledkem. Bez toho nejde zpětně dohledat, proč agent odpověděl tak, jak odpověděl. Záznamy zároveň pomáhají splnit požadavky na lidský dohled, viz [Co pro vaši firmu znamená AI Act](/blog/ai-act-pro-firmy).',
+      '## 7. Nastavte strop nákladů a hlídejte provoz',
+      'Každé nasazení má mít měsíční limit útraty za AI model s upozorněním a monitoring, který se ozve, když agent přestane odpovídat nebo se začne chovat neobvykle. Proč faktura za AI kolísá a jak ji udržet v mezích, vysvětlujeme v [samostatném článku](/blog/proc-faktura-za-ai-kolisa).',
+      '## 8. Začněte pilotem a rozšiřujte postupně',
+      'První agent běží několik týdnů na jednom procesu a pod dohledem lidí, kteří ho budou používat. Teprve když se osvědčí, přidává se další role. Je to pomalejší než zapnout všechno najednou, ale chyby se ukážou v malém.',
+      '## Otázky, které položte každému dodavateli',
+      'K jakým datům bude agent přistupovat a s jakým účtem? Kde poběží a kam odchází text, který agent zpracovává? Co agent smí udělat bez schválení člověkem? Kde uvidíme záznam o tom, co dělal? Kdo a jak rychle zasáhne, když se něco pokazí? A jaký je měsíční strop nákladů? Pokud na některou otázku nedostanete konkrétní odpověď, je to signál zpomalit.',
+      '## Existují české firmy, které s tím pomáhají?',
+      'Ano. Na českém trhu působí řada firem, které AI agenty a automatizace nasazují, od agentur po IT dodavatele. Liší se hlavně v tom, kde agent běží a jak přísně jsou oddělená jeho oprávnění. My se zaměřujeme právě na to: agenti běží na infrastruktuře zákazníka, každý má jednu roli a přístup jen ke svým datům. Působíme v [Ostravě](/ai-agenti-ostrava), v [Brně](/ai-agenti-brno) a na dálku po celé republice.',
+      '> Pokud vaše firma spadá pod nový zákon o kybernetické bezpečnosti (č. 264/2025 Sb.), je dodavatel AI agenta dalším dodavatelem, se kterým musíte počítat v řízení rizik. Výše popsané kroky vám k tomu dají podklady.',
+      'Chcete projít, jak by to vypadalo u vás? [Úvodní konzultace i audit jsou zdarma](/kontakt).'
+    ]
+  },
+  {
     slug: 'kde-s-ai-agentem-zacit',
     title: 'Kde s AI agentem začít: čtyři znaky vhodného procesu',
     date: 'Listopad 2026',

@@ -5,11 +5,12 @@ import { AgentsPage, FeaturedAgents } from './agents'
 import { ArchitectureDiagram } from './ArchitectureDiagram'
 import { BlogPage, BlogPostPage } from './Blog'
 import { HeroDiagram } from './HeroDiagram'
+import { LocalPage } from './LocalPage'
 import { AsideCta, Button, ContactForm, CookieBanner, FloatingConsult, Footer, Header, Panel, ScrollToTop } from './components'
 import { faqs, metaFor } from './seo'
 import { Link, usePath } from './router'
 
-const PAGES = { '/agenti': AgentsPage, '/jak-to-funguje': HowItWorks, '/ochrana-soukromi': PrivacyPage, '/o-nas': AboutPage, '/faq': FaqPage, '/blog': BlogPage, '/kontakt': ContactPage }
+const PAGES = { '/agenti': AgentsPage, '/jak-to-funguje': HowItWorks, '/ochrana-soukromi': PrivacyPage, '/o-nas': AboutPage, '/faq': FaqPage, '/blog': BlogPage, '/kontakt': ContactPage, '/ai-agenti-ostrava': LocalPage, '/ai-agenti-brno': LocalPage }
 
 const implementace = { price: 'od 25 000 Kč', note: 'jednorázově, za agenta', desc: 'Agenta napojíme na vaše nástroje, nastavíme mu hranice a otestujeme v reálném provozu.', items: ['Rozsah, cena a termín písemně předem', 'Napojení na vaše systémy a nástroje', 'Nastavení, co agent smí a co ne', 'Zaškolení týmu a předání'] }
 const provoz = { price: 'individuální paušál', note: 'měsíčně, podle rozsahu', desc: 'Hlídáme, že agent běží, upravujeme ho a jsme k ruce vašemu týmu.', items: ['Měsíční report: co agent udělal a kolik času ušetřil', 'Nepřetržité hlídání kritických stavů', 'Průběžné úpravy a rozvoj', 'Podpora v pracovní době'] }
