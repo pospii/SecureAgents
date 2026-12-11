@@ -58,6 +58,7 @@ function body(meta) {
     if (meta.path === '/blog') parts.push(`<ul>${posts.map((item) => `<li><a href="${postPath(item)}">${esc(item.title)}</a></li>`).join('')}</ul>`)
   }
   parts.push(`<nav>${navLinks.map(([href, label]) => `<a href="${href}">${label}</a>`).join(' ')}</nav>`)
+  parts.push(`<p>SecureAgents · Adam Pospíšek, IČO 30365856, fyzická osoba zapsaná v živnostenském rejstříku</p>`)
   return `<div id="root"><div class="prerender">${parts.join('')}</div></div>`
 }
 

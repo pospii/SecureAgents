@@ -105,6 +105,8 @@ export const organization = {
   image: SITE.image,
   email: SITE.email,
   telephone: SITE.phone,
+  identifier: { '@type': 'PropertyValue', propertyID: 'IČO', value: '30365856' },
+  legalName: 'Adam Pospíšek',
   description: 'Návrh, nasazení a správa firemních AI agentů, kteří běží na infrastruktuře zákazníka. Každý agent má jasnou roli a přístup jen ke svým datům.',
   areaServed: [{ '@type': 'City', name: 'Ostrava' }, { '@type': 'City', name: 'Brno' }, { '@type': 'AdministrativeArea', name: 'Moravskoslezský kraj' }, { '@type': 'AdministrativeArea', name: 'Jihomoravský kraj' }, { '@type': 'Country', name: 'Česko' }],
   founder: { '@type': 'Person', name: SITE.founder.name, sameAs: [SITE.founder.linkedin] },
