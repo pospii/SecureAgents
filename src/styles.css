@@ -380,14 +380,49 @@ footer h3{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.
 @media(hover:none),(max-width:1024px){.consult-cta,.cookie-banner{bottom:calc(40px + env(safe-area-inset-bottom,0px))}.scroll-top{bottom:calc(104px + env(safe-area-inset-bottom,0px))}}
 @media(max-width:640px){.consult-cta,.cookie-banner{bottom:calc(20px + env(safe-area-inset-bottom,0px))}.consult-cta{right:12px}.scroll-top{right:12px;bottom:calc(80px + env(safe-area-inset-bottom,0px))}}
 
-/* --- pohyb: jen jemné vyjetí, vypnuté při prefers-reduced-motion --- */
-.motion-ready .reveal{opacity:0;transform:translateY(10px);transition:opacity .5s ease var(--d,0ms),transform .5s ease var(--d,0ms)}
+/* --- pohyb (návrh A): redakčně střídmý. Linka nad sekcí se dokreslí zleva doprava, pozadí
+   střídaných sekcí se prolne, nadpis sekce vyjede. Skrytí zapíná až skript (motion-ready),
+   při prefers-reduced-motion je vše vypnuté. --- */
+:root{--ease-out:cubic-bezier(.2,.65,.3,1)}
+.motion-ready .reveal{opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease-out) var(--d,0ms),transform .45s var(--ease-out) var(--d,0ms)}
 .motion-ready .reveal.is-visible{opacity:1;transform:none}
+/* přechod mezi sekcemi */
+.motion-ready main>section.sec{position:relative;border-top-color:transparent;transition:background-color .6s ease}
+.motion-ready main>section.sec:before{content:"";position:absolute;top:-1px;left:0;right:0;height:1px;background:var(--line);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease-out)}
+.motion-ready main>section.sec.is-visible:before{transform:none}
+.motion-ready main>section.sec:not(.hero):nth-of-type(odd):not(.is-visible){background-color:var(--bg)}
+.motion-ready .section-head.reveal{transform:translateY(18px)}
+.motion-ready .section-head.reveal .section-sub{opacity:0;transition:opacity .35s ease .1s}
+.motion-ready .section-head.reveal.is-visible .section-sub{opacity:1}
+/* úvod stránky: nadpis, perex a tlačítka nabíhají po sobě */
+@keyframes a-rise{from{opacity:0;transform:translateY(12px)}}
+.motion-ready .hero .wrap>*{animation:a-rise .5s var(--ease-out) both}
+.motion-ready .hero .wrap>:nth-child(2){animation-delay:.06s}
+.motion-ready .hero .wrap>:nth-child(3){animation-delay:.12s}
+.motion-ready .hero .wrap>:nth-child(n+4){animation-delay:.18s}
+/* přechod mezi stránkami (View Transitions): krátké prolnutí, hlavička stojí */
 @keyframes vt-out{to{opacity:0}}
 @keyframes vt-in{from{opacity:0}}
-::view-transition-old(root){animation:vt-out .14s ease both}
-::view-transition-new(root){animation:vt-in .22s ease both}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+::view-transition-old(root){animation:vt-out .15s ease both}
+::view-transition-new(root){animation:vt-in .3s var(--ease-out) .1s both}
+/* mikroanimace: podtržení v menu, tlačítka, odkazy, Časté dotazy, menu na mobilu */
+@media(min-width:641px){nav.site a:after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease-out)}
+nav.site a:hover:after,nav.site a.active:after{transform:none}}
+nav.site a{transition:color .15s}
+.btn{transition:border-color .15s,background-color .15s,color .15s,transform .15s}
+.section-more a,.text-link{transition:color .15s,text-underline-offset .2s var(--ease-out)}
+.section-more a:hover,.text-link:hover{text-underline-offset:2px}
+.faq-q{transition:color .15s}
+.collapse{transition:grid-template-rows .3s var(--ease-out)}
+.collapse>div>*{opacity:0;transform:translateY(-4px);transition:opacity .25s ease,transform .25s var(--ease-out)}
+.is-open>.collapse>div>*{opacity:1;transform:none;transition-delay:.06s}
+@media(max-width:640px){nav.site{transform:translateY(-4px);transition:opacity .2s ease,transform .25s var(--ease-out),visibility .2s}
+nav.site.is-open{transform:none}
+nav.site a{opacity:0;transform:translateY(-4px);transition:opacity .25s ease,transform .25s var(--ease-out)}
+nav.site.is-open a{opacity:1;transform:none}
+nav.site.is-open a:nth-child(2){transition-delay:25ms}nav.site.is-open a:nth-child(3){transition-delay:50ms}nav.site.is-open a:nth-child(4){transition-delay:75ms}nav.site.is-open a:nth-child(5){transition-delay:100ms}nav.site.is-open a:nth-child(6){transition-delay:125ms}nav.site.is-open a:nth-child(7){transition-delay:150ms}}
+@media print{.motion-ready .reveal,.motion-ready .section-sub{opacity:1!important;transform:none!important}.motion-ready main>section.sec:before{transform:none!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}
 
 /* statický obsah pro roboty bez JavaScriptu (scripts/prerender.mjs); aplikace ho po načtení nahradí */
 .prerender{max-width:1168px;margin:0 auto;padding:40px 24px 96px;color:var(--text);font-size:18px}
