@@ -9,6 +9,7 @@ import { AsideCta, Button, ContactForm, CookieBanner, FloatingConsult, Footer, H
 import { beforeSigning, dataLocation, founders, humanOversight } from './content'
 import { faqs, metaFor } from './seo'
 import { Link, usePath } from './router'
+import { useMotion } from './motion'
 
 const PAGES = { '/agenti': AgentsPage, '/jak-to-funguje': HowItWorks, '/ochrana-soukromi': PrivacyPage, '/o-nas': AboutPage, '/faq': FaqPage, '/blog': BlogPage, '/kontakt': ContactPage, '/ai-agenti-ostrava': LocalPage, '/ai-agenti-brno': LocalPage }
 
@@ -119,21 +120,7 @@ function FaqPage({ onOpenCookies }) { return <>
 
 const REVEAL_TARGETS = '.role-row, .role-group, .access-table, .terms, .access-item, .agents-more, .agents-start, .section-head, .grid-2>div, .panel, .step, .why-item, .callout, .audit, .included-note, .stack-grid, footer>.wrap, .privacy-card, .cost-row, .faq-item, .post-card'
 const STAGGER_GROUPS = '.role-list, .access-legend, .post-grid, .grid-2, .why-grid, .process, .infra-grid, .team-grid, .cost-flow'
-function useRevealAnimations(path) {
-  useEffect(() => {
-    const targets = [...document.querySelectorAll(REVEAL_TARGETS)]
-    const dividers = [...document.querySelectorAll('main section + section')]
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
-    targets.forEach((element) => element.classList.add('reveal'))
-    if (reduced) { [...targets, ...dividers].forEach((element) => element.classList.add('is-visible')); return undefined }
-    // Karty v jedné skupině nabíhají postupně; zpoždění má strop, aby dlouhé seznamy nečekaly.
-    document.querySelectorAll(STAGGER_GROUPS).forEach((group) => [...group.children].forEach((child, index) => child.style.setProperty('--d', `${Math.min(index, 5) * 70}ms`)))
-    document.documentElement.classList.add('motion-ready')
-    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target) } }), { threshold: 0, rootMargin: '0px 0px -8% 0px' })
-    ;[...targets, ...dividers].forEach((element) => observer.observe(element))
-    return () => { observer.disconnect(); document.documentElement.classList.remove('motion-ready') }
-  }, [path])
-}
+function useRevealAnimations(path) { useMotion(path, REVEAL_TARGETS, STAGGER_GROUPS) }
 
 // Hlavičku má každá stránka už ve statickém HTML (scripts/prerender.mjs); tady ji jen udržujeme při přechodu mezi stránkami.
 function setMeta(selector, attribute, value) { document.querySelector(selector)?.setAttribute(attribute, value) }
