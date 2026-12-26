@@ -1,4 +1,4 @@
-import { Button, Footer, Panel } from './components'
+import { Button, Footer } from './components'
 import { Link } from './router'
 
 // Ikony agentů: čáry 24×24, barvu bere z CSS (currentColor).
@@ -73,26 +73,28 @@ export function AgentAvatar({ icon, tone, size = 'md' }) {
 
 function AccessBadge({ level }) { return <span className={`access-badge access-${level}`}>{ACCESS[level][0]}</span> }
 
+function AccessLabel({ level }) { return <span className="access-label">{ACCESS[level][0]}</span> }
+
+// Návrh A: role jako řádky seznamu, bez ikon a barevného rozlišení.
 export function FeaturedAgents() {
   return <>
-    <div className="agent-grid">{featured.map((agent) => <Panel key={agent.key} className={`agent-card tone-${agent.tone}`}>
-      <div className="agent-top"><AgentAvatar icon={agent.icon} tone={agent.tone} size="lg" /><AccessBadge level={agent.access} /></div>
-      <h3>{agent.role}</h3><p className="agent-tagline">{agent.tagline}</p>
+    <ul className="role-list featured">{featured.map((agent) => <li className="role-row" key={agent.key}>
+      <div className="role-name"><h3>{agent.role}</h3><p className="agent-tagline">{agent.tagline}</p></div>
       <ul className="agent-tasks">{agent.tasks.map((task) => <li key={task}>{task}</li>)}</ul>
-      <p className="agent-limit"><b>Hranice:</b> {agent.limit}</p>
-    </Panel>)}</div>
+      <div className="role-meta"><p className="agent-limit"><b>Hranice:</b> {agent.limit}</p><AccessLabel level={agent.access} /></div>
+    </li>)}</ul>
     <div className="agents-more"><p>Každý agent má jednu roli, přístup jen ke svým datům a ve všem se představí jako AI. Začít se dá jedním a další přidávat postupně.</p><Button to="/agenti" eventName="Zobrazit všechny agenty">Všichni agenti a co umí →</Button></div>
   </>
 }
 
 export function AgentsPage({ onOpenCookies }) { return <>
   <section className="hero compact no-border"><div className="wrap"><div className="eyebrow">Agenti</div><h1>Agent pro každou <em>opakovanou práci</em></h1><p className="lede">Přehled rolí, které ve firmách nasazujeme nejčastěji. Každého agenta nastavíme na vaše systémy a pravidla. Pokud tu svou rutinu nevidíte, napište nám.</p></div></section>
-  <section id="opravneni-agentu"><div className="wrap"><div className="section-head"><div className="eyebrow">Tři úrovně přístupu</div><h2>U každého agenta víte, co smí</h2><p className="section-sub">Úroveň vybíráte vy. Začít se dá opatrně a přístup rozšířit, až agentovi začnete věřit.</p></div>
-    <div className="access-legend">{Object.entries(ACCESS).map(([level, [title, text]]) => <div className="access-item" key={level}><AccessBadge level={level} /><p>{text}</p></div>)}</div>
+  <section id="opravneni-agentu"><div className="wrap"><div className="section-head"><h2>U každého agenta víte, co smí</h2><p className="section-sub">Úroveň vybíráte vy. Začít se dá opatrně a přístup rozšířit, až agentovi začnete věřit.</p></div>
+    <table className="access-table"><caption className="sr-only">Tři úrovně přístupu</caption><tbody>{Object.entries(ACCESS).map(([level, [title, text]]) => <tr key={level}><th scope="row">{title}</th><td>{text}</td></tr>)}</tbody></table>
   </div></section>
-  {groups.map(([title, agents]) => <section key={title} className="agent-group"><div className="wrap"><div className="section-head"><div className="eyebrow">{title}</div></div>
-    <div className="agent-list">{agents.map((agent) => <div className="agent-row" key={agent.role}><AgentAvatar icon={agent.icon} tone={agent.tone} /><div className="agent-row-body"><div className="agent-row-head"><h3>{agent.role}</h3><AccessBadge level={agent.access} /></div><ul className="agent-tasks">{agent.tasks.map((task) => <li key={task}>{task}</li>)}</ul></div></div>)}</div>
-  </div></section>)}
-  <section id="jak-zacit"><div className="wrap"><div className="agents-start"><div><div className="eyebrow">Jak začít</div><h2>Jeden agent, jeden proces</h2><p className="section-sub">Na bezplatném auditu vybereme rutinu, která vás stojí nejvíc času. Rozsah, cenu a termín dostanete písemně předem. Po měsíci provozu uvidíte, co agent udělal a kolik času ušetřil.</p></div><div className="cta-row"><Button to="/kontakt" primary eventName="Kliknout na konzultaci (agenti)">Domluvit audit zdarma</Button><Link className="text-link" to="/#sluzby">Kolik to stojí</Link></div></div></div></section>
+  <section id="role" className="agent-groups"><div className="wrap">{groups.map(([title, agents]) => <div className="role-group" key={title}><h2>{title}</h2>
+    <ul className="role-list">{agents.map((agent) => <li className="role-row" key={agent.role}><div className="role-name"><h3>{agent.role}</h3></div><ul className="agent-tasks">{agent.tasks.map((task) => <li key={task}>{task}</li>)}</ul><div className="role-meta"><AccessLabel level={agent.access} /></div></li>)}</ul>
+  </div>)}</div></section>
+  <section id="jak-zacit"><div className="wrap"><div className="section-head"><h2>Jeden agent, jeden proces</h2><p className="section-sub">Na bezplatném auditu vybereme rutinu, která vás stojí nejvíc času. Rozsah, cenu a termín dostanete písemně předem. Po měsíci provozu uvidíte, co agent udělal a kolik času ušetřil.</p></div><div className="cta-row"><Button to="/kontakt" primary eventName="Kliknout na konzultaci (agenti)">Domluvit audit zdarma</Button><Link className="text-link" to="/#sluzby">Kolik to stojí</Link></div></div></section>
   <Footer onOpenCookies={onOpenCookies} />
 </> }
