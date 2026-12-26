@@ -1,8 +1,6 @@
-import { AsideCta, Button, Footer } from './components'
+import { AsideCta, Button, Footer, SectionHead } from './components'
 import { LOCATIONS, steps } from './locations'
 import { Link, usePath } from './router'
-
-function SectionHead({ eyebrow, title, children }) { return <div className="section-head"><div className="eyebrow">{eyebrow}</div><h2>{title}</h2>{children && <p className="section-sub">{children}</p>}</div> }
 
 export function LocalPage({ onOpenCookies }) {
   const path = usePath()
@@ -11,7 +9,7 @@ export function LocalPage({ onOpenCookies }) {
   const [otherPath, otherCity] = page.other
   return <>
     <section className="hero compact no-border"><div className="wrap"><div className="eyebrow">{page.eyebrow}</div><h1>{page.h1[0]}<em>{page.h1[1]}</em></h1><p className="lede">{page.lede}</p><div className="cta-row"><Button to="/kontakt" primary eventName={`Kliknout na konzultaci (${page.city})`}>Domluvit audit zdarma</Button><Button to="/agenti">Přehled agentů</Button></div></div></section>
-    {page.industry && <section id="obor"><div className="wrap"><div className="section-head"><h2>{page.industry.title}</h2><p className="section-sub">{page.industry.text}</p></div></div></section>}
+    {page.industry && <section id="obor"><div className="wrap"><SectionHead title={page.industry.title}>{page.industry.text}</SectionHead></div></section>}
     <section id="proc"><div className="wrap"><SectionHead eyebrow="01 · Proč osobně" title={`Co znamená mít dodavatele ${page.h1[1]}`} /><div className="why-grid">{page.why.map(([title, text]) => <div className="why-item" key={title}><h4>{title}</h4><p>{text}</p></div>)}</div></div></section>
     <section id="obory"><div className="wrap"><SectionHead eyebrow="02 · Kde začít" title="S čím firmy v regionu obvykle začínají">{page.sectorsIntro}</SectionHead><div className="why-grid two">{page.sectors.map(([title, text]) => <div className="why-item" key={title}><h4>{title}</h4><p>{text}</p></div>)}</div><div className="callout local-links"><b>Každý agent má jednu roli.</b> Recepční nevidí do účetnictví a účetní nevidí do personalistiky. Kde agent potřebuje údaj z jiného oddělení, musí o něj požádat. Víc na stránce <Link to="/jak-to-funguje">Bezpečnost</Link>.</div></div></section>
     <section id="postup"><div className="wrap"><SectionHead eyebrow="03 · Postup" title="Od první schůzky po provoz" /><div className="process">{steps.map(([number, title, text]) => <div className="step" key={number}><div className="num">{number}</div><h4>{title}</h4><p>{text}</p></div>)}</div></div></section>

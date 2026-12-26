@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AsideCta, Button, Footer } from './components'
+import { AsideCta, Button, Footer, SectionHead } from './components'
 import { findPost, postPath, posts } from './posts'
 import { Link, usePath } from './router'
 
@@ -64,7 +64,7 @@ export function BlogPostPage({ onOpenCookies }) {
   return <>
     <section className="hero compact no-border article-hero"><div className="wrap"><Link className="back-link" to="/blog">← Všechny články</Link><div className="eyebrow">{post.date}</div><h1 className="article-title">{post.title}</h1><p className="lede">{lede}</p></div></section>
     <section className="article-section"><div className="wrap content-layout"><article className="article-body"><Cover post={post} />{blocks.map((text, i) => <Block key={i} text={text} />)}<Share post={post} /></article><AsideCta title="Řešíte něco podobného?">Projdeme s vámi, kde by agent ve vaší firmě dával smysl a kde ne.</AsideCta></div></section>
-    <section><div className="wrap"><div className="section-head"><div className="eyebrow">Další čtení</div><h2>Mohlo by vás zajímat</h2></div><div className="post-grid">{related.map((item) => <PostCard key={item.slug} post={item} />)}</div></div></section>
+    <section><div className="wrap"><SectionHead eyebrow="Další čtení" title="Mohlo by vás zajímat" /><div className="post-grid">{related.map((item) => <PostCard key={item.slug} post={item} />)}</div></div></section>
     <Footer onOpenCookies={onOpenCookies} />
   </>
 }

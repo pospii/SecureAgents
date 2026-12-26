@@ -30,7 +30,13 @@ export function Header() {
 }
 
 export function Panel({ children, className = '' }) {
-  return <div className={`panel ${className}`}><i className="tl" /><i className="tr" />{children}<i className="bl" /><i className="br" /></div>
+  return <div className={`panel ${className}`}>{children}</div>
+}
+
+// Hlavička oddílu. Číslo oddílu dopočítává CSS (counter), štítek stojí na okraji vedle nadpisu.
+export function SectionHead({ eyebrow, title, children, as: Tag = 'h2' }) {
+  const tag = eyebrow?.replace(/^\d+\s*·\s*/, '')
+  return <div className="section-head"><div className="sec-mark"><span className="sec-no" aria-hidden="true" />{tag && <span className="sec-tag">{tag}</span>}</div>{title && <Tag>{title}</Tag>}{children && <p className="section-sub">{children}</p>}</div>
 }
 
 export function Button({ children, to, primary = false, eventName, ...props }) {
@@ -46,7 +52,14 @@ export function AsideCta({ title, children }) {
 export function Footer({ technical = false, onOpenCookies }) {
   const [copied, setCopied] = useState('')
   const copyOnClick = (value, key) => () => { navigator.clipboard?.writeText(value).then(() => { setCopied(key); setTimeout(() => setCopied(''), 1800) }).catch(() => {}) }
-  return <footer><div className="wrap"><div><h3>{technical ? 'Máte technickou otázku, na kterou tu nevidíte odpověď?' : 'Chcete AI agenta, kterému rozumíte a věříte?'}</h3><div className="cta-row"><Button to="mailto:info@secureagents.cz" primary eventName="Kontaktovat e-mailem" onClick={copyOnClick('info@secureagents.cz', 'email')}>{copied === 'email' ? 'E-mail zkopírován ✓' : 'info@secureagents.cz'}</Button>{technical && <Button to="/#sluzby">Zpět na služby</Button>}</div></div><nav className="foot-nav"><Link to="/">Domů</Link><Link to="/agenti">Agenti</Link><Link to="/jak-to-funguje">Bezpečnost</Link><Link to="/o-nas">O nás</Link><Link to="/blog">Blog</Link><Link to="/faq">FAQ</Link><Link to="/kontakt">Kontakt</Link></nav><div className="foot-meta"><div>SecureAgents</div><div>Bc. Adam Pospíšek, IČO 30365856</div><div><Link to="/ai-agenti-ostrava">Ostrava</Link> / <Link to="/ai-agenti-brno">Brno</Link>, ČR</div><div><a href="tel:+420606331442" onClick={copyOnClick('+420 606 331 442', 'phone')}>{copied === 'phone' ? 'Telefon zkopírován ✓' : '+420 606 331 442'}</a></div></div></div><div className="foot-bottom"><div className="wrap foot-bottom-row"><span>© 2026 SecureAgents · Adam Pospíšek, IČO 30365856, fyzická osoba zapsaná v živnostenském rejstříku</span><div className="foot-bottom-links"><Link to="/ochrana-soukromi">Ochrana soukromí</Link><button className="text-button" onClick={onOpenCookies}>Nastavení cookies</button></div></div></div></footer>
+  return <footer><div className="wrap"><div className="foot-cta"><h3>{technical ? 'Máte technickou otázku, na kterou tu nevidíte odpověď?' : 'Chcete AI agenta, kterému rozumíte a věříte?'}</h3><div className="cta-row"><Button to="mailto:info@secureagents.cz" primary eventName="Kontaktovat e-mailem" onClick={copyOnClick('info@secureagents.cz', 'email')}>{copied === 'email' ? 'E-mail zkopírován ✓' : 'info@secureagents.cz'}</Button>{technical && <Button to="/#sluzby">Zpět na služby</Button>}</div></div>
+    <div className="title-block">
+      <div className="tb-cell tb-name"><span className="tb-label">Firma</span><b>SecureAgents</b></div>
+      <div className="tb-cell"><span className="tb-label">Provozovatel</span>Bc. Adam Pospíšek, IČO 30365856</div>
+      <div className="tb-cell"><span className="tb-label">Působnost</span><span><Link to="/ai-agenti-ostrava">Ostrava</Link> / <Link to="/ai-agenti-brno">Brno</Link>, ČR</span></div>
+      <div className="tb-cell"><span className="tb-label">Telefon</span><a href="tel:+420606331442" onClick={copyOnClick('+420 606 331 442', 'phone')}>{copied === 'phone' ? 'Telefon zkopírován ✓' : '+420 606 331 442'}</a></div>
+      <nav className="tb-cell foot-nav" aria-label="Patička"><span className="tb-label">Stránky</span><Link to="/">Domů</Link><Link to="/agenti">Agenti</Link><Link to="/jak-to-funguje">Bezpečnost</Link><Link to="/o-nas">O nás</Link><Link to="/blog">Blog</Link><Link to="/faq">FAQ</Link><Link to="/kontakt">Kontakt</Link></nav>
+    </div></div><div className="foot-bottom"><div className="wrap foot-bottom-row"><span>© 2026 SecureAgents · Adam Pospíšek, IČO 30365856, fyzická osoba zapsaná v živnostenském rejstříku</span><div className="foot-bottom-links"><Link to="/ochrana-soukromi">Ochrana soukromí</Link><button className="text-button" onClick={onOpenCookies}>Nastavení cookies</button></div></div></div></footer>
 }
 
 export function CookieBanner({ onSave }) {
