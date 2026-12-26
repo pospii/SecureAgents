@@ -424,3 +424,16 @@ main>section.agent-group+section.agent-group:before,main>section.agent-group+sec
 .local-faq h3{font-size:17px;margin:26px 0 8px}
 .local-faq p{color:var(--muted)}
 .local-faq a,.local-links a{color:var(--amber-text);text-decoration:underline;text-underline-offset:3px}
+
+/* obsahové doplňky z rozboru konkurence */
+.terms{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow)}
+.terms>div{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:18px 24px;background:var(--panel)}
+.terms dt{font-weight:600;color:var(--text)}
+.terms dd{color:var(--text-2);font-size:15px}
+@media(max-width:640px){.terms>div{grid-template-columns:1fr;gap:4px}}
+.oversight{margin:-16px 0 28px;max-width:660px;color:var(--text-2);border-left:2px solid var(--amber);padding-left:14px}
+.founders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:760px}
+.founder-card{display:flex;align-items:center;gap:18px}
+.founder-card p{color:var(--muted);font-size:14px}
+.founder-card b{display:block;color:var(--text);font-size:17px}
+@media(max-width:560px){.founders{grid-template-columns:1fr}}

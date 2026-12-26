@@ -25,6 +25,11 @@ export const LOCATIONS = {
       ['Agent na vašem hardwaru', 'Pokud má agent běžet na serveru ve vaší firmě, zapojíme a nastavíme ho u vás. Data i historie agenta zůstávají ve vaší infrastruktuře.'],
       ['Jeden kontakt bez prostředníků', 'Jednáte přímo s lidmi, kteří agenta navrhují a provozují. Žádná podpora, která požadavek jen přeposílá dál.']
     ],
+    // Z rozboru konkurence: hlavní sekce nad výčtem rolí. Bez slibů výsledků a úspor.
+    industry: {
+      title: 'AI agenti pro výrobní a strojírenské firmy v Ostravě',
+      text: 'Technickou dokumentaci, výkresy, normy a starší zakázky dohledá agent z vašich vlastních dokumentů. Agent jen čte a odpovídá se zdrojem. Pokud to citlivost dat vyžaduje, běží model lokálně, na vašem serveru.'
+    },
     sectorsIntro: 'Moravskoslezský kraj stojí na průmyslu: strojírenství, hutnictví, automotive, energetika a logistika, a kolem nich stovky menších dodavatelů. To jsou firmy, kde se denně opakuje hodně papírové a e-mailové práce. Takové procesy u nich dávají smysl jako první.',
     sectors: [
       ['Strojírenství a výroba', 'Asistent technické dokumentace dohledá výkres, normu nebo starší zakázku a shrne dlouhý podklad. Nákupčí porovná nabídky dodavatelů a připraví objednávku ke schválení.'],

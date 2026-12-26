@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url'
 import { allPaths, faqs, metaFor, organization, PAGES, postIsoDate } from '../src/seo.js'
 import { postPath, posts } from '../src/posts.js'
 import { LOCATIONS, steps } from '../src/locations.js'
+import { beforeSigning, dataLocation, founders, humanOversight } from '../src/content.js'
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist')
 const template = readFileSync(join(dist, 'index.html'), 'utf8')
@@ -44,10 +45,18 @@ function body(meta) {
     }
   } else {
     parts.push(`<p>${esc(meta.lede)}</p>`)
+    if (meta.path === '/') {
+      parts.push(`<h2>${esc(beforeSigning.title)}</h2><ul>${beforeSigning.items.map(([term, text]) => `<li><b>${esc(term)}.</b> ${esc(text)}</li>`).join('')}</ul>`)
+      parts.push(`<h2>${esc(dataLocation.title)}</h2><p>${esc(dataLocation.intro)}</p><ul>${dataLocation.items.map(([term, text]) => `<li><b>${esc(term)}.</b> ${esc(text)}</li>`).join('')}</ul>`)
+      parts.push(`<p>${esc(humanOversight)}</p>`)
+      parts.push(`<h2>${esc(founders.title)}</h2><ul>${founders.people.map(([name, role]) => `<li><b>${esc(name)}</b> – ${esc(role)}</li>`).join('')}</ul>`)
+    }
+    if (meta.path === '/jak-to-funguje') parts.push(`<p>${esc(humanOversight)}</p>`)
     if (meta.path === '/faq') for (const [q, a] of faqs) parts.push(`<h2>${esc(q)}</h2><p>${esc(a)}</p>`)
     const local = LOCATIONS[meta.path]
     if (local) {
       parts.push(`<p>${esc(local.lede)}</p>`)
+      if (local.industry) parts.push(`<h2>${esc(local.industry.title)}</h2><p>${esc(local.industry.text)}</p>`)
       for (const [title, text] of local.why) parts.push(`<h3>${esc(title)}</h3><p>${esc(text)}</p>`)
       parts.push(`<h2>S čím firmy v regionu obvykle začínají</h2><p>${esc(local.sectorsIntro)}</p>`)
       for (const [title, text] of local.sectors) parts.push(`<h3>${esc(title)}</h3><p>${esc(text)}</p>`)
