@@ -92,7 +92,7 @@ export function AgentsPage({ onOpenCookies }) { return <>
   <section id="opravneni-agentu"><div className="wrap"><div className="section-head"><h2>U každého agenta víte, co smí</h2><p className="section-sub">Úroveň vybíráte vy. Začít se dá opatrně a přístup rozšířit, až agentovi začnete věřit.</p></div>
     <table className="access-table"><caption className="sr-only">Tři úrovně přístupu</caption><tbody>{Object.entries(ACCESS).map(([level, [title, text]]) => <tr key={level}><th scope="row">{title}</th><td>{text}</td></tr>)}</tbody></table>
   </div></section>
-  <section id="role" className="agent-groups"><div className="wrap">{groups.map(([title, agents]) => <div className="role-group" key={title}><h2>{title}</h2>
+  <section id="role" className="agent-groups"><div className="wrap wide">{groups.map(([title, agents]) => <div className="role-group" key={title}><h2>{title}</h2>
     <ul className="role-list">{agents.map((agent) => <li className="role-row" key={agent.role}><div className="role-name"><h3>{agent.role}</h3></div><ul className="agent-tasks">{agent.tasks.map((task) => <li key={task}>{task}</li>)}</ul><div className="role-meta"><AccessLabel level={agent.access} /></div></li>)}</ul>
   </div>)}</div></section>
   <section id="jak-zacit"><div className="wrap"><div className="section-head"><h2>Jeden agent, jeden proces</h2><p className="section-sub">Na bezplatném auditu vybereme rutinu, která vás stojí nejvíc času. Rozsah, cenu a termín dostanete písemně předem. Po měsíci provozu uvidíte, co agent udělal a kolik času ušetřil.</p></div><div className="cta-row"><Button to="/kontakt" primary eventName="Kliknout na konzultaci (agenti)">Domluvit audit zdarma</Button><Link className="text-link" to="/#sluzby">Kolik to stojí</Link></div></div></section>

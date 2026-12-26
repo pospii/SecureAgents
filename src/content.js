@@ -27,11 +27,10 @@ export const dataLocation = {
 // Jedna věta pod nadpisem postupu. Nic o souladu s AI Actem, pokutách ani termínech.
 export const humanOversight = 'Nasazení navrhujeme s ohledem na lidský dohled, záznamy a informovanost zaměstnanců.'
 
-// Úvod (vizitka) a /o-nas. Bez referencí, log a počtů nasazení.
+// Úvod (vizitka). Na přání Adama jen zakladatel; celý tým je na /o-nas. Bez referencí, log a počtů nasazení.
 export const founders = {
   title: 'Kdo za tím stojí',
   people: [
-    ['Adam Pospíšek', 'zakladatel, bezpečnost a architektura', '/team/adam-pospisek.webp'],
-    ['David Bartoň', 'provoz a údržba', '/team/david-barton.webp']
+    ['Adam Pospíšek', 'zakladatel, bezpečnost a architektura', '/team/adam-pospisek.webp']
   ]
 }
