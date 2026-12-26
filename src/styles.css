@@ -464,16 +464,58 @@ footer{padding:64px 0 0}
 @media(hover:none),(max-width:1024px){.consult-cta{bottom:calc(32px + env(safe-area-inset-bottom,0px))}.scroll-top{bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
 @media(max-width:640px){.consult-cta{right:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}.consult-cta a{font-size:14px;padding:12px 14px}.scroll-top{right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
 
-/* --- pohyb (jen jemné objevení; při prefers-reduced-motion vypnuto) --- */
-.motion-ready .reveal{opacity:0;transform:translateY(10px);transition:opacity .5s ease var(--d,0ms),transform .5s ease var(--d,0ms)}
+/* --- pohyb (návrh B): jako na výkresu. Předěly oddílů se dokreslí, čísla oddílů naběhnou,
+   ve schématu se dotáhnou spojnice a objeví pozice. Skrytí zapíná až skript (motion-ready),
+   při prefers-reduced-motion je vše vypnuté. --- */
+:root{--ease-draw:cubic-bezier(.45,.05,.25,1)}
+.motion-ready .reveal{opacity:0;transform:translateY(8px);transition:opacity .5s ease var(--d,0ms),transform .5s ease var(--d,0ms)}
 .motion-ready .reveal.is-visible{opacity:1;transform:none}
+/* přechod mezi oddíly: vodorovný předěl se dokreslí zleva doprava, číslo oddílu se vypíše */
+.motion-ready main>section.sec:before,.motion-ready main>footer.sec:before{transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease-draw)}
+.motion-ready main>section.sec.is-visible:before,.motion-ready main>footer.sec.is-visible:before{transform:none}
+.motion-ready .section-head.reveal .sec-mark{clip-path:inset(0 100% 0 0);transition:clip-path .35s steps(6,end) .1s}
+.motion-ready .section-head.reveal.is-visible .sec-mark{clip-path:inset(0)}
+.motion-ready .step.reveal .num{opacity:0;transform:scale(.6);transition:opacity .25s ease .15s,transform .3s var(--ease-draw) .15s}
+.motion-ready .step.reveal.is-visible .num{opacity:1;transform:none}
+/* svislá linka okraje listu se při načtení protáhne shora dolů */
+@keyframes b-draw-y{from{transform:scaleY(0)}}
+@media(min-width:1100px){.motion-ready main:before{transform-origin:top;animation:b-draw-y .6s var(--ease-draw) both}}
+/* úvod stránky: texty nabíhají po sobě, linka u nadpisku se dotáhne, ve schématu se kreslí spojnice */
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
-.hero .eyebrow,.hero h1,.hero .lede,.hero .cta-row,.hero .founder,.hero-diagram{animation:rise .5s ease both}
-.hero h1{animation-delay:.05s}.hero .lede{animation-delay:.1s}.hero .cta-row{animation-delay:.15s}.hero .founder{animation-delay:.2s}.hero-diagram{animation-delay:.2s}
+@keyframes b-draw-x{from{transform:scaleX(0)}}
+@keyframes b-stroke{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
+@keyframes b-pop{from{opacity:0;transform:scale(.5)}}
+.motion-ready .hero .eyebrow,.motion-ready .hero h1,.motion-ready .hero .lede,.motion-ready .hero .cta-row,.motion-ready .hero .founder,.motion-ready .hero-diagram{animation:rise .5s ease both}
+.motion-ready .hero h1{animation-delay:.05s}.motion-ready .hero .lede{animation-delay:.1s}.motion-ready .hero .cta-row{animation-delay:.15s}.motion-ready .hero .founder,.motion-ready .hero-diagram{animation-delay:.2s}
+.motion-ready .hero .eyebrow:after{transform-origin:left;animation:b-draw-x .5s var(--ease-draw) .2s both}
+.motion-ready .hd-line,.motion-ready .hd-leader{stroke-dasharray:300;animation:b-stroke .6s var(--ease-draw) .35s both}
+.motion-ready .hd-leader{animation-delay:.55s}
+.motion-ready .hd-balloon,.motion-ready .hd-balloon-no,.motion-ready .hd-dot{transform-box:fill-box;transform-origin:center;animation:b-pop .3s var(--ease-draw) both}
+.motion-ready .hd-part:nth-of-type(1) :is(.hd-balloon,.hd-balloon-no,.hd-dot){animation-delay:.7s}
+.motion-ready .hd-part:nth-of-type(2) :is(.hd-balloon,.hd-balloon-no,.hd-dot){animation-delay:.75s}
+.motion-ready .hd-part:nth-of-type(3) :is(.hd-balloon,.hd-balloon-no,.hd-dot){animation-delay:.8s}
+.motion-ready .hd-part:nth-of-type(4) :is(.hd-balloon,.hd-balloon-no,.hd-dot){animation-delay:.85s}
+.motion-ready .hd-part:nth-of-type(5) :is(.hd-balloon,.hd-balloon-no,.hd-dot){animation-delay:.9s}
+.motion-ready .hd-part:nth-of-type(6) :is(.hd-balloon,.hd-balloon-no,.hd-dot){animation-delay:.95s}
+.motion-ready .hd-part:nth-of-type(7) :is(.hd-balloon,.hd-balloon-no,.hd-dot){animation-delay:1s}
+/* přechod mezi stránkami (View Transitions): nový list se odkryje shora dolů, hlavička stojí */
+header.site{view-transition-name:site-header}
 @keyframes vt-out{to{opacity:0}}
-@keyframes vt-in{from{opacity:0}}
-::view-transition-old(root){animation:vt-out .14s ease both}
-::view-transition-new(root){animation:vt-in .22s ease both}
+@keyframes vt-sheet{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+::view-transition-old(root){animation:vt-out .2s ease both}
+::view-transition-new(root){animation:vt-sheet .4s var(--ease-draw) .05s both}
+/* mikroanimace: tlačítka, odkazy, Časté dotazy, menu na mobilu (podtržení v menu už kreslí linku) */
+.btn{transition:background-color .15s,border-color .15s,color .15s,transform .15s}
+.section-more a{transition:color .15s}
+.faq-icon{transition:transform .25s var(--ease-draw),background-color .15s,color .15s}
+.faq-item.is-open .faq-icon{background:var(--ink);color:var(--paper)}
+.collapse{transition:grid-template-rows .3s var(--ease-draw)}
+.collapse>div>*{opacity:0;transform:translateY(-4px);transition:opacity .25s ease,transform .25s ease}
+.is-open>.collapse>div>*{opacity:1;transform:none;transition-delay:.06s}
+@media(max-width:860px){nav.site a{opacity:0;transform:translateX(-8px);transition:opacity .2s ease,transform .25s var(--ease-draw)}
+nav.site.is-open a{opacity:1;transform:none}
+nav.site.is-open a:nth-child(2){transition-delay:25ms}nav.site.is-open a:nth-child(3){transition-delay:50ms}nav.site.is-open a:nth-child(4){transition-delay:75ms}nav.site.is-open a:nth-child(5){transition-delay:100ms}nav.site.is-open a:nth-child(6){transition-delay:125ms}nav.site.is-open a:nth-child(7){transition-delay:150ms}}
+@media print{.motion-ready .reveal,.motion-ready .sec-mark,.motion-ready .num{opacity:1!important;transform:none!important;clip-path:none!important}.motion-ready main>.sec:before{transform:none!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}
 
 /* statický obsah pro roboty bez JavaScriptu (scripts/prerender.mjs); aplikace ho po načtení nahradí */
