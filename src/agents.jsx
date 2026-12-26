@@ -86,13 +86,13 @@ export function FeaturedAgents() {
 }
 
 export function AgentsPage({ onOpenCookies }) { return <>
-  <section className="hero compact no-border"><div className="wrap"><div className="eyebrow">Agenti</div><h1>Agent pro každou <em>opakovanou práci</em></h1><p className="lede">Přehled rolí, které ve firmách nasazujeme nejčastěji. Každého agenta nastavíme na vaše systémy a pravidla. Pokud tu svou rutinu nevidíte, napište nám.</p></div></section>
-  <section id="opravneni-agentu"><div className="wrap"><div className="section-head"><div className="eyebrow">Tři úrovně přístupu</div><h2>U každého agenta víte, co smí</h2><p className="section-sub">Úroveň vybíráte vy. Začít se dá opatrně a přístup rozšířit, až agentovi začnete věřit.</p></div>
+  <section className="hero compact no-border"><div className="wrap"><h1>Agent pro každou <em>opakovanou práci</em></h1><p className="lede">Přehled rolí, které ve firmách nasazujeme nejčastěji. Každého agenta nastavíme na vaše systémy a pravidla. Pokud tu svou rutinu nevidíte, napište nám.</p></div></section>
+  <section id="opravneni-agentu"><div className="wrap"><div className="section-head"><h2>U každého agenta víte, co smí</h2><p className="section-sub">Úroveň vybíráte vy. Začít se dá opatrně a přístup rozšířit, až agentovi začnete věřit.</p></div>
     <div className="access-legend">{Object.entries(ACCESS).map(([level, [title, text]]) => <div className="access-item" key={level}><AccessBadge level={level} /><p>{text}</p></div>)}</div>
   </div></section>
-  {groups.map(([title, agents]) => <section key={title} className="agent-group"><div className="wrap"><div className="section-head"><div className="eyebrow">{title}</div></div>
+  {groups.map(([title, agents]) => <section key={title} className="agent-group"><div className="wrap"><h2 className="group-title">{title}</h2>
     <div className="agent-list">{agents.map((agent) => <div className="agent-row" key={agent.role}><AgentAvatar icon={agent.icon} tone={agent.tone} /><div className="agent-row-body"><div className="agent-row-head"><h3>{agent.role}</h3><AccessBadge level={agent.access} /></div><ul className="agent-tasks">{agent.tasks.map((task) => <li key={task}>{task}</li>)}</ul></div></div>)}</div>
   </div></section>)}
-  <section id="jak-zacit"><div className="wrap"><div className="agents-start"><div><div className="eyebrow">Jak začít</div><h2>Jeden agent, jeden proces</h2><p className="section-sub">Na bezplatném auditu vybereme rutinu, která vás stojí nejvíc času. Rozsah, cenu a termín dostanete písemně předem. Po měsíci provozu uvidíte, co agent udělal a kolik času ušetřil.</p></div><div className="cta-row"><Button to="/kontakt" primary eventName="Kliknout na konzultaci (agenti)">Domluvit audit zdarma</Button><Link className="text-link" to="/#sluzby">Kolik to stojí</Link></div></div></div></section>
+  <section id="jak-zacit"><div className="wrap"><div className="agents-start"><div><h2>Jeden agent, jeden proces</h2><p className="section-sub">Na bezplatném auditu vybereme rutinu, která vás stojí nejvíc času. Rozsah, cenu a termín dostanete písemně předem. Po měsíci provozu uvidíte, co agent udělal a kolik času ušetřil.</p></div><div className="cta-row"><Button to="/kontakt" primary eventName="Kliknout na konzultaci (agenti)">Domluvit audit zdarma</Button><Link className="text-link" to="/#sluzby">Kolik to stojí</Link></div></div></div></section>
   <Footer onOpenCookies={onOpenCookies} />
 </> }

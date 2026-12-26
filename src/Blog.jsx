@@ -39,7 +39,7 @@ function PostCard({ post, featured = false }) {
 export function BlogPage({ onOpenCookies }) {
   const [latest, ...older] = posts
   return <>
-    <section className="hero compact no-border"><div className="wrap"><div className="eyebrow">Blog</div><h1>Poznámky z <em>provozu AI agentů</em></h1><p className="lede">Krátké texty o tom, kde s AI začít, jak ji nasadit bezpečně a jak udržet náklady pod kontrolou.</p></div></section>
+    <section className="hero compact no-border"><div className="wrap"><h1>Poznámky z <em>provozu AI agentů</em></h1><p className="lede">Krátké texty o tom, kde s AI začít, jak ji nasadit bezpečně a jak udržet náklady pod kontrolou.</p></div></section>
     <section><div className="wrap"><PostCard post={latest} featured /><div className="post-grid">{older.map((post) => <PostCard key={post.slug} post={post} />)}</div></div></section>
     <Footer onOpenCookies={onOpenCookies} />
   </>
@@ -55,16 +55,16 @@ function Share({ post }) {
 export function BlogPostPage({ onOpenCookies }) {
   const post = findPost(usePath())
   if (!post) return <>
-    <section className="hero compact no-border"><div className="wrap"><div className="eyebrow">Blog</div><h1>Tenhle článek <em>jsme nenašli</em></h1><p className="lede">Možná se přesunul. Všechny články najdete v přehledu.</p><div className="cta-row"><Button to="/blog" primary>Všechny články</Button></div></div></section>
+    <section className="hero compact no-border"><div className="wrap"><h1>Tenhle článek <em>jsme nenašli</em></h1><p className="lede">Možná se přesunul. Všechny články najdete v přehledu.</p><div className="cta-row"><Button to="/blog" primary>Všechny články</Button></div></div></section>
     <Footer onOpenCookies={onOpenCookies} />
   </>
   const [lede, ...blocks] = post.body
   const index = posts.indexOf(post)
   const related = [1, 2].map((offset) => posts[(index + offset) % posts.length])
   return <>
-    <section className="hero compact no-border article-hero"><div className="wrap"><Link className="back-link" to="/blog">← Všechny články</Link><div className="eyebrow">{post.date}</div><h1 className="article-title">{post.title}</h1><p className="lede">{lede}</p></div></section>
+    <section className="hero compact no-border article-hero"><div className="wrap"><Link className="back-link" to="/blog">← Všechny články</Link><p className="article-date">{post.date}</p><h1 className="article-title">{post.title}</h1><p className="lede">{lede}</p></div></section>
     <section className="article-section"><div className="wrap content-layout"><article className="article-body"><Cover post={post} />{blocks.map((text, i) => <Block key={i} text={text} />)}<Share post={post} /></article><AsideCta title="Řešíte něco podobného?">Projdeme s vámi, kde by agent ve vaší firmě dával smysl a kde ne.</AsideCta></div></section>
-    <section><div className="wrap"><div className="section-head"><div className="eyebrow">Další čtení</div><h2>Mohlo by vás zajímat</h2></div><div className="post-grid">{related.map((item) => <PostCard key={item.slug} post={item} />)}</div></div></section>
+    <section><div className="wrap"><div className="section-head"><h2>Mohlo by vás zajímat</h2></div><div className="post-grid">{related.map((item) => <PostCard key={item.slug} post={item} />)}</div></div></section>
     <Footer onOpenCookies={onOpenCookies} />
   </>
 }

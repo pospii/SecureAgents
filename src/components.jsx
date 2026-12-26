@@ -30,7 +30,7 @@ export function Header() {
 }
 
 export function Panel({ children, className = '' }) {
-  return <div className={`panel ${className}`}><i className="tl" /><i className="tr" />{children}<i className="bl" /><i className="br" /></div>
+  return <div className={`panel ${className}`}>{children}</div>
 }
 
 export function Button({ children, to, primary = false, eventName, ...props }) {
@@ -51,7 +51,7 @@ export function Footer({ technical = false, onOpenCookies }) {
 
 export function CookieBanner({ onSave }) {
   const [details, setDetails] = useState(false)
-  return <aside className="cookie-banner" aria-label="Nastavení cookies" role="dialog"><div className="cookie-copy"><p className="mono">SOUKROMÍ A COOKIES</p><h2>Máte kontrolu nad analytikou.</h2><p>S vaším souhlasem zapneme anonymizované měření návštěvnosti a výkonu webu. Bez něj ukládáme jen vaši volbu.</p>{details && <p className="cookie-details"><b>Analytické:</b> Vercel Analytics a Speed Insights. Můžete je kdykoli vypnout v nastavení cookies.</p>}<button className="text-button" onClick={() => setDetails((value) => !value)} aria-expanded={details}>{details ? 'Skrýt podrobnosti' : 'Zobrazit podrobnosti'}</button></div><div className="cookie-actions"><button className="btn" onClick={() => onSave('rejected')}>Jen nezbytné</button><button className="btn btn-primary" onClick={() => onSave('accepted')}>Povolit analytiku</button><Link className="text-link" to="/ochrana-soukromi">Zásady ochrany soukromí</Link></div></aside>
+  return <aside className="cookie-banner" aria-label="Nastavení cookies" role="dialog"><div className="cookie-copy"><h2>Máte kontrolu nad analytikou.</h2><p>S vaším souhlasem zapneme anonymizované měření návštěvnosti a výkonu webu. Bez něj ukládáme jen vaši volbu.</p>{details && <p className="cookie-details"><b>Analytické:</b> Vercel Analytics a Speed Insights. Můžete je kdykoli vypnout v nastavení cookies.</p>}<button className="text-button" onClick={() => setDetails((value) => !value)} aria-expanded={details}>{details ? 'Skrýt podrobnosti' : 'Zobrazit podrobnosti'}</button></div><div className="cookie-actions"><button className="btn" onClick={() => onSave('rejected')}>Jen nezbytné</button><button className="btn btn-primary" onClick={() => onSave('accepted')}>Povolit analytiku</button><Link className="text-link" to="/ochrana-soukromi">Zásady ochrany soukromí</Link></div></aside>
 }
 
 function useScrolledPast(threshold) {
@@ -69,7 +69,7 @@ export function FloatingConsult({ hidden = false }) {
   const visible = useScrolledPast(420)
   const [dismissed, setDismissed] = useState(false)
   const onClick = () => { if (localStorage.getItem('secureagents_cookie_consent') === 'accepted') track('Klik na plovoucí CTA') }
-  return <div className={`consult-cta${visible && !hidden && !dismissed ? ' is-visible' : ''}`}><Link to="/kontakt" onClick={onClick}><span className="dot" />Domluvit konzultaci</Link><button className="consult-close" onClick={() => setDismissed(true)} aria-label="Zavřít nabídku konzultace">×</button></div>
+  return <div className={`consult-cta${visible && !hidden && !dismissed ? ' is-visible' : ''}`}><Link to="/kontakt" onClick={onClick}>Domluvit konzultaci</Link><button className="consult-close" onClick={() => setDismissed(true)} aria-label="Zavřít nabídku konzultace">×</button></div>
 }
 
 export function ContactForm() {
