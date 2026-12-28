@@ -17,7 +17,7 @@ export const LOCATIONS = {
     other: ['/ai-agenti-brno', 'Brně'],
     eyebrow: 'Ostrava a Moravskoslezský kraj',
     h1: ['AI agenti pro firmy ', 'v Ostravě'],
-    title: 'AI agenti pro firmy v Ostravě a okolí | SecureAgents',
+    title: 'AI agenti pro firmy v Ostravě a okolí | Netwio',
     description: 'Firemní AI agenti pro firmy v Ostravě a okolí. Audit přímo u vás zdarma, agent běží na vaší infrastruktuře a má přístup jen ke svým datům. Od 25 000 Kč.',
     lede: 'Zázemí máme na Ostravsku. Za firmami v Ostravě a okolí přijedeme osobně — na úvodní audit, na instalaci na váš server i ve chvíli, kdy je potřeba něco doladit.',
     why: [
@@ -51,7 +51,7 @@ export const LOCATIONS = {
     other: ['/ai-agenti-ostrava', 'Ostravě'],
     eyebrow: 'Brno a Jihomoravský kraj',
     h1: ['AI agenti pro firmy ', 'v Brně'],
-    title: 'AI agenti pro firmy v Brně a okolí | SecureAgents',
+    title: 'AI agenti pro firmy v Brně a okolí | Netwio',
     description: 'Firemní AI agenti pro firmy v Brně a okolí. Každý agent má jasnou roli a přístup jen ke svým datům, vaše IT vidí, co dělá. Audit u vás ve firmě zdarma.',
     lede: 'V Brně působíme pravidelně. Za firmami v Brně a okolí přijedeme na úvodní audit i na nasazení a agenta pak spravujeme na dálku, s osobní návštěvou vždy, když je potřeba.',
     why: [

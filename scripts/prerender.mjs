@@ -35,7 +35,7 @@ function head(meta) {
 const navLinks = [['/', 'Domů'], ['/agenti', 'Agenti'], ['/jak-to-funguje', 'Bezpečnost'], ['/o-nas', 'O nás'], ['/blog', 'Blog'], ['/faq', 'FAQ'], ['/kontakt', 'Kontakt']]
 
 function body(meta) {
-  const parts = [`<a class="logo" href="/">SecureAgents</a>`, `<h1>${esc(meta.h1)}</h1>`]
+  const parts = [`<a class="logo" href="/">Netwio</a>`, `<h1>${esc(meta.h1)}</h1>`]
   const post = posts.find((item) => postPath(item) === meta.path)
   if (post) {
     for (const block of post.body) {
@@ -67,7 +67,7 @@ function body(meta) {
     if (meta.path === '/blog') parts.push(`<ul>${posts.map((item) => `<li><a href="${postPath(item)}">${esc(item.title)}</a></li>`).join('')}</ul>`)
   }
   parts.push(`<nav>${navLinks.map(([href, label]) => `<a href="${href}">${label}</a>`).join(' ')}</nav>`)
-  parts.push(`<p>SecureAgents · Adam Pospíšek, IČO 30365856, fyzická osoba zapsaná v živnostenském rejstříku</p>`)
+  parts.push(`<p>Netwio · Adam Pospíšek, IČO 30365856, fyzická osoba zapsaná v živnostenském rejstříku</p>`)
   return `<div id="root"><div class="prerender">${parts.join('')}</div></div>`
 }
 

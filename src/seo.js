@@ -7,54 +7,54 @@ import { postPath, posts } from './posts.js'
 
 export const SITE = {
   url: 'https://secureagents.cz',
-  name: 'SecureAgents',
+  name: 'Netwio',
   email: 'info@secureagents.cz',
   phone: '+420 606 331 442',
   image: 'https://secureagents.cz/og-agenti.png',
-  imageAlt: 'SecureAgents — firemní AI agenti na každodenní rutinu',
+  imageAlt: 'Netwio — firemní AI agenti na každodenní rutinu',
   founder: { name: 'Adam Pospíšek', linkedin: 'https://www.linkedin.com/in/adampospisek/' }
 }
 
 // h1 a lede slouží jen jako statický obsah pro roboty, než se načte aplikace.
 export const PAGES = {
   '/': {
-    title: 'Firemní AI agenti na každodenní rutinu | SecureAgents',
+    title: 'Firemní AI agenti na každodenní rutinu | Netwio',
     description: 'Recepční, účetní nebo dozor vedení: AI agenti s jasnou rolí a přístupem jen ke svým datům. Běží u vás ve firmě. Ostrava, Brno i celá ČR. Audit zdarma.',
     h1: 'Firemní AI agenti na každodenní rutinu'
   },
   '/agenti': {
-    title: 'Přehled AI agentů pro firmy | SecureAgents',
+    title: 'Přehled AI agentů pro firmy | Netwio',
     description: 'Recepční, účetní, obchodní asistent, personalistika, technická dokumentace i dozor vedení. U každého AI agenta víte, k čemu má přístup a co nesmí.',
     h1: 'Agent pro každou opakovanou práci'
   },
   '/jak-to-funguje': {
-    title: 'Bezpečnost AI agentů a vaše data | SecureAgents',
+    title: 'Bezpečnost AI agentů a vaše data | Netwio',
     description: 'Kde běží vaše data, co AI agent smí a co ne, jak hlídáme jeho provoz a náklady. Lokální model, poskytovatel v EU, nebo nulová retence dat.',
     h1: 'Vaše data zůstávají u vás'
   },
   '/o-nas': {
-    title: 'O nás — kdo stojí za SecureAgents',
+    title: 'O nás — kdo stojí za Netwio',
     description: 'AI agenty pro firmy navrhujeme, nasazujeme i provozujeme sami, s důrazem na bezpečnost a kontrolu nad daty. Adam Pospíšek a David Bartoň.',
     h1: 'Bezpečnost bereme vážně'
   },
   '/faq': {
-    title: 'Časté dotazy k AI agentům ve firmě | SecureAgents',
+    title: 'Časté dotazy k AI agentům ve firmě | Netwio',
     description: 'Kolik stojí AI agent, jestli potřebujete vlastní server, jak dlouho trvá nasazení, kam chodí vaše data a jak se hlídají náklady na AI model.',
     h1: 'Otázky, které slýcháme nejčastěji'
   },
   '/blog': {
-    title: 'Blog o AI agentech ve firmách | SecureAgents',
+    title: 'Blog o AI agentech ve firmách | Netwio',
     description: 'Krátké články o tom, kde s AI agenty začít, jak je nasadit bezpečně, co znamená AI Act a jak udržet náklady na AI pod kontrolou.',
     h1: 'Blog'
   },
   '/kontakt': {
-    title: 'Kontakt a konzultace zdarma | SecureAgents',
+    title: 'Kontakt a konzultace zdarma | Netwio',
     description: 'Popište, co by měl AI agent ve vaší firmě převzít. Ozveme se s návrhem a domluvíme bezplatnou konzultaci a audit. Tel. +420 606 331 442.',
     h1: 'Popište, co by měl agent převzít'
   },
   '/ochrana-soukromi': {
-    title: 'Ochrana soukromí a cookies | SecureAgents',
-    description: 'Jak na webu SecureAgents zpracováváme osobní údaje z kontaktního formuláře, jaké cookies používáme a jaká máte práva.',
+    title: 'Ochrana soukromí a cookies | Netwio',
+    description: 'Jak na webu Netwio zpracováváme osobní údaje z kontaktního formuláře, jaké cookies používáme a jaká máte práva.',
     h1: 'Ochrana osobních údajů a cookies'
   },
   ...Object.fromEntries(Object.entries(LOCATIONS).map(([path, page]) => [path, { title: page.title, description: page.description, h1: page.h1.join('') }]))
@@ -121,7 +121,7 @@ export function metaFor(path) {
     const iso = postIsoDate(post)
     return {
       path: postPath(post), url, type: 'article', h1: post.title, lede: plain(post.body[0]),
-      title: `${post.title} | SecureAgents`, description: clip(post.body[0]),
+      title: `${post.title} | Netwio`, description: clip(post.body[0]),
       jsonLd: [
         { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, description: clip(post.body[0]), inLanguage: 'cs', mainEntityOfPage: url, url, image: SITE.image, ...(iso && { datePublished: iso }), author: { '@type': 'Person', name: SITE.founder.name, url: SITE.founder.linkedin }, publisher: { '@id': `${SITE.url}/#firma` } },
         { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Blog', item: urlFor('/blog') }, { '@type': 'ListItem', position: 2, name: post.title, item: url }] }
@@ -137,9 +137,9 @@ export function metaFor(path) {
   if (local) jsonLd.push(
     { '@context': 'https://schema.org', '@type': 'Service', name: page.h1, serviceType: 'Návrh, nasazení a správa firemních AI agentů', description: page.description, url: urlFor(key), provider: { '@id': `${SITE.url}/#firma` }, areaServed: local.areaServed, offers: { '@type': 'Offer', price: '25000', priceCurrency: 'CZK', description: 'Nasazení jednoho agenta od 25 000 Kč, úvodní konzultace a audit zdarma' } },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: local.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
-    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'SecureAgents', item: urlFor('/') }, { '@type': 'ListItem', position: 2, name: page.h1, item: urlFor(key) }] }
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Netwio', item: urlFor('/') }, { '@type': 'ListItem', position: 2, name: page.h1, item: urlFor(key) }] }
   )
-  if (key === '/blog') jsonLd.push({ '@context': 'https://schema.org', '@type': 'Blog', name: 'Blog SecureAgents', url: urlFor('/blog'), inLanguage: 'cs', blogPost: posts.map((item) => ({ '@type': 'BlogPosting', headline: item.title, url: urlFor(postPath(item)), ...(postIsoDate(item) && { datePublished: postIsoDate(item) }) })) })
+  if (key === '/blog') jsonLd.push({ '@context': 'https://schema.org', '@type': 'Blog', name: 'Blog Netwio', url: urlFor('/blog'), inLanguage: 'cs', blogPost: posts.map((item) => ({ '@type': 'BlogPosting', headline: item.title, url: urlFor(postPath(item)), ...(postIsoDate(item) && { datePublished: postIsoDate(item) }) })) })
   return { path: key, url: urlFor(key), type: 'website', h1: page.h1, lede: page.description, title: page.title, description: page.description, jsonLd }
 }
 
