@@ -38,10 +38,10 @@ export const founders = {
 
 // Pruh Reference pod úvodem (SEC-30). Klienty, pořadí, odkazy a loga určil Adam;
 // nic nepřidávat. Loga jsou z webů klientů, jen zmenšená (public/reference/).
-// Kamila Pospíšková logo nemá, zobrazí se jako text.
+// SecureAgents nemá obrázek: textové logo v písmu původní hlavičky secureagents.cz.
 export const references = [
   ['Šnytárna', 'https://snytarna.cz', '/reference/snytarna.webp', 260, 96],
   ['SaunaRelaxBar', 'https://saunarelaxbar.cz', '/reference/saunarelaxbar.webp', 190, 96],
   ['Kancelář Lékaře', 'https://kancelarlekare.cz', '/reference/kancelar-lekare.webp', 225, 96],
-  ['Kamila Pospíšková', 'https://kamilapospiskova.cz'],
+  ['SecureAgents', 'https://secureagents.cz'],
 ]
