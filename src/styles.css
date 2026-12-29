@@ -421,6 +421,20 @@ footer h3{font-weight:650;font-size:clamp(24px,2.4vw,32px);letter-spacing:-.025e
 @media(hover:none),(max-width:1024px){.consult-cta,.cookie-banner{bottom:calc(40px + env(safe-area-inset-bottom,0px))}.scroll-top{bottom:calc(104px + env(safe-area-inset-bottom,0px))}}
 @media(max-width:640px){.consult-cta,.cookie-banner{bottom:calc(20px + env(safe-area-inset-bottom,0px))}.consult-cta{right:12px}.scroll-top{right:12px;bottom:calc(80px + env(safe-area-inset-bottom,0px))}}
 
+/* --- pruh Reference pod úvodem: jeden široký bílý box, loga šedá, po najetí barevná --- */
+main>section#reference{padding-top:var(--gap)}
+.ref-strip{display:flex;align-items:center;gap:24px 48px;background:var(--box);border:1px solid var(--line);border-radius:var(--r);padding:28px var(--pad);box-shadow:var(--shadow)}
+.ref-strip h2{flex:none;margin:0}
+.ref-logos{list-style:none;flex:1;display:flex;align-items:center;justify-content:space-between;gap:24px 40px}
+.ref-logos a{display:flex;align-items:center;justify-content:center;height:56px;padding:4px 8px;border-radius:var(--r-sm);text-decoration:none;filter:grayscale(1);opacity:.7;transition:filter .3s ease,opacity .3s ease}
+.ref-logos a:hover,.ref-logos a:focus-visible{filter:none;opacity:1}
+.ref-logos a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ref-logos img{display:block;height:44px;width:auto;max-width:100%}
+.ref-text{font-size:20px;font-weight:650;letter-spacing:-.01em;line-height:1.1;color:var(--muted);white-space:nowrap}
+.ref-logos a:hover .ref-text,.ref-logos a:focus-visible .ref-text{color:var(--text)}
+@media(max-width:900px){.ref-strip{flex-direction:column;align-items:flex-start}.ref-logos{width:100%}}
+@media(max-width:640px){main>section#reference{padding-top:var(--gap)}.ref-strip{padding:22px}.ref-logos{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ref-logos img{height:40px}.ref-text{font-size:17px;white-space:normal;text-align:center}}
+
 /* --- pohyb (návrh E): boxy jemně vyjedou zdola, ve skupině jeden po druhém.
    Skrytí zapíná až skript (motion-ready), při prefers-reduced-motion je vše vypnuté. --- */
 :root{--ease-out:cubic-bezier(.22,.61,.36,1)}

@@ -6,7 +6,7 @@ import { ArchitectureDiagram } from './ArchitectureDiagram'
 import { BlogPage, BlogPostPage } from './Blog'
 import { LocalPage } from './LocalPage'
 import { AsideCta, Button, ContactForm, CookieBanner, FloatingConsult, Footer, Header, Panel, ScrollToTop } from './components'
-import { beforeSigning, dataLocation, founders, humanOversight } from './content'
+import { beforeSigning, dataLocation, founders, humanOversight, references } from './content'
 import { faqs, metaFor } from './seo'
 import { Link, usePath } from './router'
 import { useMotion } from './motion'
@@ -62,11 +62,13 @@ const naklady = [
 function SectionHead({ eyebrow, title, children }) { return <div className="section-head">{eyebrow && <div className="eyebrow">{eyebrow}</div>}<h2>{title}</h2>{children && <p className="section-sub">{children}</p>}</div> }
 function Cards({ items }) { return <div className="why-grid">{items.map(([title, text]) => <div className="why-item" key={title}><h4>{title}</h4><p>{text}</p></div>)}</div> }
 function Founders() { return <div className="founders">{founders.people.map(([name, role, photo]) => <div className="founder-card" key={name}><TeamPhoto src={photo} name={name} /><p><b>{name}</b>{role}</p></div>)}</div> }
+function References() { return <section id="reference" aria-labelledby="reference-title"><div className="wrap"><div className="ref-strip"><h2 id="reference-title" className="tier">Reference</h2><ul className="ref-logos">{references.map(([name, href, logo, width, height]) => <li key={name}><a href={href} target="_blank" rel="noopener" aria-label={`${name} (otevře se v nové záložce)`}>{logo ? <img src={logo} alt={name} width={width} height={height} decoding="async" /> : <span className="ref-text">{name}</span>}</a></li>)}</ul></div></div></section> }
 function HomePage({ onOpenCookies }) { return <>
   <section className="hero home-hero no-border"><div className="wrap bento">
     <div className="box bento-main"><h1>Agent převezme rutinu. <em>Hranice určujete vy.</em></h1><p className="lede">Odpoví na poptávku z webu, připraví doklady k zaúčtování nebo ráno shrne, co se ve firmě stalo. Každý agent má jednu úlohu, vidí jen data, která k ní potřebuje, a nic důležitého neudělá bez vašeho potvrzení.</p><div className="cta-row"><Button to="/kontakt" primary eventName="Kliknout na konzultaci">Probrat, co by agent dělal u vás</Button><Button to="/agenti" eventName="Zobrazit agenty (hero)">Co agenti umí</Button></div></div>
     {heroFacts.map(([tier, text, to]) => <Link className="box bento-fact" to={to} key={tier}><span className="tier">{tier}</span><span className="fact-note">{text}</span></Link>)}
   </div></section>
+  <References />
   <section id="pred-podpisem"><div className="wrap"><SectionHead title={beforeSigning.title} /><dl className="terms">{beforeSigning.items.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl></div></section>
   <section id="data"><div className="wrap"><SectionHead title={dataLocation.title}>{dataLocation.intro}</SectionHead><div className="why-grid two">{dataLocation.items.map(([title, text]) => <div className="why-item" key={title}><h4>{title}</h4><p>{text}</p></div>)}</div><p className="section-more"><Link to="/jak-to-funguje#architektura">Víc na stránce Bezpečnost →</Link></p></div></section>
   <section id="agenti"><div className="wrap wide"><SectionHead title="Tři agenti, kterými se dá začít">Každý přebírá práci, kterou dnes někdo dělá ručně: odpovídá na dotazy, třídí doklady nebo hlídá, co se ve firmě děje.</SectionHead><FeaturedAgents /></div></section>
@@ -126,7 +128,7 @@ function FaqPage({ onOpenCookies }) { return <>
   <Footer onOpenCookies={onOpenCookies} />
 </> }
 
-const REVEAL_TARGETS = '.role-row, .role-group>h2, .founder-card, .local-faq, .contact-form, .arch-diagram, .access-table, .terms>div, .access-item, .pricing-part, .agents-more, .agents-start, .section-head, .grid-2>div, .panel, .step, .why-item, .callout, .audit, .included-note, .stack-grid, footer>.wrap, .privacy-card, .cost-row, .faq-item, .post-card'
+const REVEAL_TARGETS = '.ref-strip, .role-row, .role-group>h2, .founder-card, .local-faq, .contact-form, .arch-diagram, .access-table, .terms>div, .access-item, .pricing-part, .agents-more, .agents-start, .section-head, .grid-2>div, .panel, .step, .why-item, .callout, .audit, .included-note, .stack-grid, footer>.wrap, .privacy-card, .cost-row, .faq-item, .post-card'
 const STAGGER_GROUPS = '.role-list, .terms, .pricing-row, .founders, .access-legend, .post-grid, .grid-2, .why-grid, .process, .infra-grid, .team-grid, .cost-flow'
 function useRevealAnimations(path) { useMotion(path, REVEAL_TARGETS, STAGGER_GROUPS) }
 

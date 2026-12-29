@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url'
 import { allPaths, faqs, metaFor, organization, PAGES, postIsoDate } from '../src/seo.js'
 import { postPath, posts } from '../src/posts.js'
 import { LOCATIONS, steps } from '../src/locations.js'
-import { beforeSigning, dataLocation, founders, humanOversight } from '../src/content.js'
+import { beforeSigning, dataLocation, founders, humanOversight, references } from '../src/content.js'
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist')
 const template = readFileSync(join(dist, 'index.html'), 'utf8')
@@ -46,6 +46,7 @@ function body(meta) {
   } else {
     parts.push(`<p>${esc(meta.lede)}</p>`)
     if (meta.path === '/') {
+      parts.push(`<h2>Reference</h2><ul>${references.map(([name, href]) => `<li><a href="${esc(href)}" target="_blank" rel="noopener">${esc(name)}</a></li>`).join('')}</ul>`)
       parts.push(`<h2>${esc(beforeSigning.title)}</h2><ul>${beforeSigning.items.map(([term, text]) => `<li><b>${esc(term)}.</b> ${esc(text)}</li>`).join('')}</ul>`)
       parts.push(`<h2>${esc(dataLocation.title)}</h2><p>${esc(dataLocation.intro)}</p><ul>${dataLocation.items.map(([term, text]) => `<li><b>${esc(term)}.</b> ${esc(text)}</li>`).join('')}</ul>`)
       parts.push(`<p>${esc(humanOversight)}</p>`)

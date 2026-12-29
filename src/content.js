@@ -1,6 +1,7 @@
 // Obsahové doplňky z rozboru konkurence (SEC-20). Čistá data bez JSX, aby je
 // mohla použít aplikace i scripts/prerender.mjs. Texty dodal Šéfík; neměnit
-// bez schválení. Nepíšeme sem reference, klienty ani čísla, která nemáme.
+// bez schválení. Nepíšeme sem reference, klienty ani čísla, která nemáme
+// (výjimkou je pruh Reference níže, jeho obsah určil Adam v SEC-30).
 
 // Úvod, hned za hero. Pojmy jsou bez tečky, tečku doplní zobrazení, pokud je potřeba.
 export const beforeSigning = {
@@ -34,3 +35,13 @@ export const founders = {
     ['Adam Pospíšek', 'zakladatel, bezpečnost a architektura', '/team/adam-pospisek.webp']
   ]
 }
+
+// Pruh Reference pod úvodem (SEC-30). Klienty, pořadí, odkazy a loga určil Adam;
+// nic nepřidávat. Loga jsou z webů klientů, jen zmenšená (public/reference/).
+// Kamila Pospíšková logo nemá, zobrazí se jako text.
+export const references = [
+  ['Šnytárna', 'https://snytarna.cz', '/reference/snytarna.webp', 260, 96],
+  ['SaunaRelaxBar', 'https://saunarelaxbar.cz', '/reference/saunarelaxbar.webp', 190, 96],
+  ['Kancelář Lékaře', 'https://kancelarlekare.cz', '/reference/kancelar-lekare.webp', 225, 96],
+  ['Kamila Pospíšková', 'https://kamilapospiskova.cz'],
+]
