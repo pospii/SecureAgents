@@ -1,3 +1,6 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/:path*", "destination": "https://netwio.cz/:path*", "permanent": true }
+  ]
 }
