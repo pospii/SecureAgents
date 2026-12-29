@@ -4,7 +4,7 @@
 
 // Úvod, hned za hero. Pojmy jsou bez tečky, tečku doplní zobrazení, pokud je potřeba.
 export const beforeSigning = {
-  title: 'Co víte ještě před podpisem',
+  title: 'Co víte dřív, než cokoli podepíšete',
   items: [
     ['Cena', 'Nasazení jednoho agenta od 25 000 Kč, jednorázově podle rozsahu. Provoz za individuální měsíční paušál.'],
     ['Konzultace a audit', 'Úvodní konzultace a audit jsou zdarma.'],

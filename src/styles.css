@@ -112,7 +112,6 @@ nav.site a:last-child{margin:6px 0 0;text-align:center}}
 .bento-main h1{font-size:clamp(38px,4.8vw,64px)}
 .bento-fact{display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:150px}
 .fact-value{font-size:clamp(28px,2.6vw,36px);font-weight:650;letter-spacing:-.025em;line-height:1.1;color:var(--text)}
-.bento-price .fact-value{color:var(--accent)}
 .fact-note{font-size:16px;color:var(--text-2)}
 @media(max-width:900px){.bento{grid-template-columns:1fr 1fr}.bento-main{grid-column:1/-1;grid-row:auto;padding:48px 32px}.bento-fact:last-child{grid-column:1/-1}}
 @media(max-width:560px){.bento{grid-template-columns:1fr}.bento-main{padding:32px 22px}.bento-fact{min-height:0}}

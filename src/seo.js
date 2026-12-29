@@ -19,8 +19,8 @@ export const SITE = {
 export const PAGES = {
   '/': {
     title: 'Firemní AI agenti na každodenní rutinu | Netwio',
-    description: 'Recepční, účetní nebo dozor vedení: AI agenti s jasnou rolí a přístupem jen ke svým datům. Běží u vás ve firmě. Ostrava, Brno i celá ČR. Audit zdarma.',
-    h1: 'Firemní AI agenti na každodenní rutinu'
+    description: 'Agent převezme rutinu. Hranice určujete vy. Každý agent má jednu úlohu, vidí jen data, která k ní potřebuje, a nic důležitého neudělá bez vašeho potvrzení.',
+    h1: 'Agent převezme rutinu. Hranice určujete vy.'
   },
   '/agenti': {
     title: 'Přehled AI agentů pro firmy | Netwio',
