@@ -1,7 +1,7 @@
 {
   "cleanUrls": true,
   "redirects": [
-    { "source": "/", "destination": "https://netwio.cz/", "permanent": true },
-    { "source": "/:path*", "destination": "https://netwio.cz/:path*", "permanent": true }
+    { "source": "/", "destination": "https://netwio.cz/", "statusCode": 301 },
+    { "source": "/:path*", "destination": "https://netwio.cz/:path*", "statusCode": 301 }
   ]
 }
